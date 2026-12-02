@@ -1,28 +1,473 @@
 import { Semestre, SCPConfig } from './types';
 
-export const nombresCarreras: Record<string, { titulo: string; subtitulo: string; logo?: string }> = {
-  "imec_2023": { 
-    titulo: "IMEC_PLAN_2023", 
+export interface DepartamentoUTEC {
+  id: 'ti' | 'mlb' | 'alimentos' | 'innovacion' | 'ambiental';
+  nombre: string;
+  nombreCorto: string;
+  color: string;
+  rgb: string;
+  cmyk: string;
+  isotipoTipo: 'circulo_departamento';
+}
+
+/**
+ * Departamentos oficiales 
+ */
+export const DEPARTAMENTOS_UTEC: Record<DepartamentoUTEC['id'], DepartamentoUTEC> = {
+  ti: {
+    id: 'ti',
+    nombre: 'Departamento de Tecnologías de la Información',
+    nombreCorto: 'Tecnologías de la Información',
+    color: '#184897',
+    rgb: '24, 72, 151',
+    cmyk: '100 / 84 / 06 / 0',
+    isotipoTipo: 'circulo_departamento',
+  },
+  mlb: {
+    id: 'mlb',
+    nombre: 'Departamento de Mecatrónica, Logística y Biomédica',
+    nombreCorto: 'Mecatrónica, Logística y Biomédica',
+    color: '#DF2B31',
+    rgb: '224, 43, 49',
+    cmyk: '07 / 97 / 90 / 0',
+    isotipoTipo: 'circulo_departamento',
+  },
+  alimentos: {
+    id: 'alimentos',
+    nombre: 'Departamento de Alimentos',
+    nombreCorto: 'Alimentos',
+    color: '#DE7A27',
+    rgb: '223, 123, 42',
+    cmyk: '10 / 60 / 90 / 0',
+    isotipoTipo: 'circulo_departamento',
+  },
+  innovacion: {
+    id: 'innovacion',
+    nombre: 'Departamento de Innovación y Emprendimientos',
+    nombreCorto: 'Innovación y Emprendimientos',
+    color: '#F6CA21',
+    rgb: '246, 202, 36',
+    cmyk: '5 / 20 / 90 / 0',
+    isotipoTipo: 'circulo_departamento',
+  },
+  ambiental: {
+    id: 'ambiental',
+    nombre: 'Departamento de Sostenibilidad Ambiental',
+    nombreCorto: 'Sostenibilidad Ambiental',
+    color: '#86BB4C',
+    rgb: '134, 187, 76',
+    cmyk: '55 / 02 / 85 / 0',
+    isotipoTipo: 'circulo_departamento',
+  },
+};
+
+export interface CareerMeta {
+  id: string;
+  prefix: string;
+  name: string;
+  plan: string;
+  departmentId: DepartamentoUTEC['id'];
+  department: string;
+  departmentColor: string;
+  firma: {
+    textoRegular: string;
+    textoBold: string;
+    isologoColor: string;
+    varianteLogo: 'isotipo_circular_blanco' | 'isologotipo_horizontal';
+  };
+  disponible: boolean;
+}
+
+/**
+ * Firmas e isologos institucionales por carrera (Manual de Identidad Visual UTEC v2.1, Secciones B.1 y B.4, págs. 20, 24–26)
+ */
+export const CARRERAS_UTEC: Record<string, CareerMeta> = {
+  // === Departamento de Mecatrónica, Logística y Biomédica (#DF2B31) ===
+  imec_2023: {
+    id: 'imec_2023',
+    prefix: 'Ingeniería en',
+    name: 'Mecatrónica',
+    plan: 'Plan 2023',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Ingeniería en',
+      textoBold: 'Mecatrónica',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: true,
+  },
+  ibio_2021: {
+    id: 'ibio_2021',
+    prefix: 'Ingeniería',
+    name: 'Biomédica',
+    plan: 'Plan 2021',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Ingeniería',
+      textoBold: 'Biomédica',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: true,
+  },
+  ilog: {
+    id: 'ilog',
+    prefix: 'Ingeniería en',
+    name: 'Logística',
+    plan: 'Plan pendiente',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Ingeniería en',
+      textoBold: 'Logística',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  ica: {
+    id: 'ica',
+    prefix: 'Ingeniería en',
+    name: 'Control y Automática',
+    plan: 'Plan pendiente',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Ingeniería en',
+      textoBold: 'Control y Automática',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tmec: {
+    id: 'tmec',
+    prefix: 'Tecnólogo en',
+    name: 'Mecatrónica Industrial',
+    plan: 'Plan pendiente',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Mecatrónica Industrial',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tindm: {
+    id: 'tindm',
+    prefix: 'Tecnólogo',
+    name: 'Industrial Mecánico',
+    plan: 'Plan pendiente',
+    departmentId: 'mlb',
+    department: DEPARTAMENTOS_UTEC.mlb.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
+    firma: {
+      textoRegular: 'Tecnólogo',
+      textoBold: 'Industrial Mecánico',
+      isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+
+  // === Departamento de Tecnologías de la Información (#184897) ===
+  lti_2024: {
+    id: 'lti_2024',
+    prefix: 'Licenciatura en',
+    name: 'Tecnologías de la Información',
+    plan: 'Plan 2024',
+    departmentId: 'ti',
+    department: DEPARTAMENTOS_UTEC.ti.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ti.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Tecnologías de la Información',
+      isologoColor: DEPARTAMENTOS_UTEC.ti.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: true,
+  },
+  idia: {
+    id: 'idia',
+    prefix: 'Licenciatura en',
+    name: 'Ingeniería de Datos e Inteligencia Artificial',
+    plan: 'Plan pendiente',
+    departmentId: 'ti',
+    department: DEPARTAMENTOS_UTEC.ti.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ti.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Ingeniería de Datos e Inteligencia Artificial',
+      isologoColor: DEPARTAMENTOS_UTEC.ti.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tinf: {
+    id: 'tinf',
+    prefix: 'Tecnólogo en',
+    name: 'Informática',
+    plan: 'Plan pendiente',
+    departmentId: 'ti',
+    department: DEPARTAMENTOS_UTEC.ti.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ti.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Informática',
+      isologoColor: DEPARTAMENTOS_UTEC.ti.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tads: {
+    id: 'tads',
+    prefix: 'Tecnólogo en',
+    name: 'Análisis y Desarrollo de Sistemas',
+    plan: 'Plan pendiente',
+    departmentId: 'ti',
+    department: DEPARTAMENTOS_UTEC.ti.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ti.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Análisis y Desarrollo de Sistemas',
+      isologoColor: DEPARTAMENTOS_UTEC.ti.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+
+  // === Departamento de Alimentos (#DE7A27) ===
+  laal: {
+    id: 'laal',
+    prefix: 'Licenciatura en',
+    name: 'Análisis Alimentario',
+    plan: 'Plan pendiente',
+    departmentId: 'alimentos',
+    department: DEPARTAMENTOS_UTEC.alimentos.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Análisis Alimentario',
+      isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  lctl: {
+    id: 'lctl',
+    prefix: 'Licenciatura en',
+    name: 'Ciencia y Tecnología de Lácteos',
+    plan: 'Plan pendiente',
+    departmentId: 'alimentos',
+    department: DEPARTAMENTOS_UTEC.alimentos.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Ciencia y Tecnología de Lácteos',
+      isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tquim: {
+    id: 'tquim',
+    prefix: 'Tecnólogo',
+    name: 'Químico',
+    plan: 'Plan pendiente',
+    departmentId: 'alimentos',
+    department: DEPARTAMENTOS_UTEC.alimentos.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
+    firma: {
+      textoRegular: 'Tecnólogo',
+      textoBold: 'Químico',
+      isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tmspl: {
+    id: 'tmspl',
+    prefix: 'Tecnólogo en',
+    name: 'Manejo de Sistemas de Producción Lechera',
+    plan: 'Plan pendiente',
+    departmentId: 'alimentos',
+    department: DEPARTAMENTOS_UTEC.alimentos.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Manejo de Sistemas de Producción Lechera',
+      isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tcga: {
+    id: 'tcga',
+    prefix: 'Tecnólogo en',
+    name: 'Ciencias Gastronómicas y de Alimentación',
+    plan: 'Plan pendiente',
+    departmentId: 'alimentos',
+    department: DEPARTAMENTOS_UTEC.alimentos.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Ciencias Gastronómicas y de Alimentación',
+      isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+
+  // === Departamento de Sostenibilidad Ambiental (#86BB4C) ===
+  iaam: {
+    id: 'iaam',
+    prefix: 'Ingeniería',
+    name: 'Agroambiental',
+    plan: 'Plan pendiente',
+    departmentId: 'ambiental',
+    department: DEPARTAMENTOS_UTEC.ambiental.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ambiental.color,
+    firma: {
+      textoRegular: 'Ingeniería',
+      textoBold: 'Agroambiental',
+      isologoColor: DEPARTAMENTOS_UTEC.ambiental.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  iads: {
+    id: 'iads',
+    prefix: 'Ingeniería en',
+    name: 'Agua y Desarrollo Sostenible',
+    plan: 'Plan pendiente',
+    departmentId: 'ambiental',
+    department: DEPARTAMENTOS_UTEC.ambiental.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ambiental.color,
+    firma: {
+      textoRegular: 'Ingeniería en',
+      textoBold: 'Agua y Desarrollo Sostenible',
+      isologoColor: DEPARTAMENTOS_UTEC.ambiental.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  ier: {
+    id: 'ier',
+    prefix: 'Ingeniería en',
+    name: 'Energías Renovables',
+    plan: 'Plan pendiente',
+    departmentId: 'ambiental',
+    department: DEPARTAMENTOS_UTEC.ambiental.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ambiental.color,
+    firma: {
+      textoRegular: 'Ingeniería en',
+      textoBold: 'Energías Renovables',
+      isologoColor: DEPARTAMENTOS_UTEC.ambiental.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tca: {
+    id: 'tca',
+    prefix: 'Tecnólogo en',
+    name: 'Control Ambiental',
+    plan: 'Plan pendiente',
+    departmentId: 'ambiental',
+    department: DEPARTAMENTOS_UTEC.ambiental.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ambiental.color,
+    firma: {
+      textoRegular: 'Tecnólogo en',
+      textoBold: 'Control Ambiental',
+      isologoColor: DEPARTAMENTOS_UTEC.ambiental.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+  tgeo: {
+    id: 'tgeo',
+    prefix: 'Tecnicatura en',
+    name: 'Geoprocesamiento',
+    plan: 'Plan pendiente',
+    departmentId: 'ambiental',
+    department: DEPARTAMENTOS_UTEC.ambiental.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.ambiental.color,
+    firma: {
+      textoRegular: 'Tecnicatura en',
+      textoBold: 'Geoprocesamiento',
+      isologoColor: DEPARTAMENTOS_UTEC.ambiental.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+
+  // === Departamento de Innovación y Emprendimientos (#F6CA21) ===
+  ljmc: {
+    id: 'ljmc',
+    prefix: 'Licenciatura en',
+    name: 'Jazz y Música Creativa',
+    plan: 'Plan pendiente',
+    departmentId: 'innovacion',
+    department: DEPARTAMENTOS_UTEC.innovacion.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.innovacion.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Jazz y Música Creativa',
+      isologoColor: DEPARTAMENTOS_UTEC.innovacion.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: false,
+  },
+};
+
+export const nombresCarreras: Record<string, { titulo: string; subtitulo: string; logo?: string; departamento?: DepartamentoUTEC['id'] }> = {
+  "imec_2023": {
+    titulo: "IMEC_PLAN_2023",
     subtitulo: "INGENIERÍA_MECATRÓNICA // UTEC",
-    logo: "imec_logo.jpg"
+    logo: "imec_logo.jpg",
+    departamento: "mlb",
   },
-  "ibio_2021": { 
-    titulo: "IBIO_PLAN_2021", 
+  "ibio_2021": {
+    titulo: "IBIO_PLAN_2021",
     subtitulo: "INGENIERÍA_BIOMÉDICA // UTEC",
-    logo: "ibio_logo.jpg" 
+    logo: "ibio_logo.jpg",
+    departamento: "mlb",
   },
-  "lti_2024": { 
-    titulo: "LTI_PLAN_2024", 
+  "lti_2024": {
+    titulo: "LTI_PLAN_2024",
     subtitulo: "LICENCIATURA_TECNOLOGÍAS_DE_LA_INFORMACIÓN // UTEC",
-    logo: "lti_logo.png" 
-  }
-  
-//  "ilog_XXXX": { 
-//    titulo: "ILOG_PLAN_XXXX", 
-//    subtitulo: "INGENIERÍA_LÓGISTICA // UTEC",
-//    logo: "ilog_logo.png" 
-//  }
-  
+    logo: "lti_logo.png",
+    departamento: "ti",
+  },
+
+  // === Carreras con plan de estudios pendiente (descomentar al cargar plan) ===
+  // "ilog_XXXX": { titulo: "ILOG_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_LOGÍSTICA // UTEC", departamento: "mlb" },
+  // "ica_XXXX": { titulo: "ICA_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_CONTROL_Y_AUTOMÁTICA // UTEC", departamento: "mlb" },
+  // "tmec_XXXX": { titulo: "TMEC_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_MECATRÓNICA_INDUSTRIAL // UTEC", departamento: "mlb" },
+  // "tindm_XXXX": { titulo: "TINDM_PLAN_XXXX", subtitulo: "TECNÓLOGO_INDUSTRIAL_MECÁNICO // UTEC", departamento: "mlb" },
+  // "idia_XXXX": { titulo: "IDIA_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_INGENIERÍA_DE_DATOS_E_IA // UTEC", departamento: "ti" },
+  // "tinf_XXXX": { titulo: "TINF_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_INFORMÁTICA // UTEC", departamento: "ti" },
+  // "tads_XXXX": { titulo: "TADS_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_ANÁLISIS_Y_DESARROLLO_DE_SISTEMAS // UTEC", departamento: "ti" },
+  // "laal_XXXX": { titulo: "LAAL_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_ANÁLISIS_ALIMENTARIO // UTEC", departamento: "alimentos" },
+  // "lctl_XXXX": { titulo: "LCTL_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_CIENCIA_Y_TECNOLOGÍA_DE_LÁCTEOS // UTEC", departamento: "alimentos" },
+  // "tquim_XXXX": { titulo: "TQUIM_PLAN_XXXX", subtitulo: "TECNÓLOGO_QUÍMICO // UTEC", departamento: "alimentos" },
+  // "tmspl_XXXX": { titulo: "TMSPL_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_MANEJO_DE_SISTEMAS_DE_PRODUCCIÓN_LECHERA // UTEC", departamento: "alimentos" },
+  // "tcga_XXXX": { titulo: "TCGA_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_CIENCIAS_GASTRONÓMICAS_Y_DE_ALIMENTACIÓN // UTEC", departamento: "alimentos" },
+  // "iaam_XXXX": { titulo: "IAAM_PLAN_XXXX", subtitulo: "INGENIERÍA_AGROAMBIENTAL // UTEC", departamento: "ambiental" },
+  // "iads_XXXX": { titulo: "IADS_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_AGUA_Y_DESARROLLO_SOSTENIBLE // UTEC", departamento: "ambiental" },
+  // "ier_XXXX": { titulo: "IER_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_ENERGÍAS_RENOVABLES // UTEC", departamento: "ambiental" },
+  // "tca_XXXX": { titulo: "TCA_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_CONTROL_AMBIENTAL // UTEC", departamento: "ambiental" },
+  // "tgeo_XXXX": { titulo: "TGEO_PLAN_XXXX", subtitulo: "TECNICATURA_EN_GEOPROCESAMIENTO // UTEC", departamento: "ambiental" },
+  // "ljmc_XXXX": { titulo: "LJMC_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_JAZZ_Y_MÚSICA_CREATIVA // UTEC", departamento: "innovacion" },
 };
 
 export const basesDeDatos: Record<string, Semestre[]> = {
@@ -84,7 +529,7 @@ export const basesDeDatos: Record<string, Semestre[]> = {
       { id: "EDG2", n: "Electrónica Digital 2", c: 7, a: "Electricidad/Electrónica", reqExamen: ["EALG","EDG1"] },
       { id: "HYNE", n: "Hidráulica y Neumática", c: 7, a: "Mecánica", reqExamen: ["SEM_4" ] },
       { id: "AUTM", n: "Automatización", c: 7, a: "Telemática", reqCurso: ["TIND", "INSC"], reqExamen: ["SEM_4" ] },
-      { id: "TDCR", n: "Tecnologías de Control y Robótica", c: 7, a: "Mecatrónical", reqCurso: ["INSC"] },
+      { id: "TDCR", n: "Tecnologías de Control y Robótica", c: 7, a: "Mecatrónica", reqCurso: ["INSC"] },
       { id: "IMEL", n: "Instrumentación y Medidas Eléctricas", c: 7, a: "Electricidad/Electrónica", reqCurso: ["MAEL", "INSC"], reqExamen: ["SEM_4" ]  },
       { id: "PIND", n: "Procesos Industriales", c: 5, a: "Soporte", reqExamen: ["SEM_4" ] },
       { id: "PFTM", n: "Proyecto Final de Tecnólogo", c: 5, a: "Competencias", reqExamen: ["APTM"] },
@@ -217,7 +662,7 @@ export const basesDeDatos: Record<string, Semestre[]> = {
       { id: "PE9_IBIO", n: "Programas Especiales 9", c: 2, a: "Otros", reqExamen: ["PE8_IBIO"] }   
     ]},
     { sem: 10, materias: [
-      { id: "TELE_IBIO", n: "Telesalud y Telemedicina", c: 8, a: "Telematica", reqCurso: ["GSAL_IBIO"]  },
+      { id: "TELE_IBIO", n: "Telesalud y Telemedicina", c: 8, a: "Telemática", reqCurso: ["GSAL_IBIO"]  },
       { id: "UCE3_IBIO", n: "UC Electiva 3", c: 4, a: "Optativa"},
       { id: "UCE4_IBIO", n: "UC Electiva 4", c: 4, a: "Optativa"},
       { id: "PFTI", n: "Proyecto Final Ingeniero", c: 8, a: "Competencias", anualId: "PFTI", reqExamen: ["AAGA_IBIO","MEC_IBIO","QGI_IBIO","TIT1_IBIO", "SS_IBIO","NCEA_IBIO","EMAG_IBIO","QOB_IBIO","TIT2_IBIO","AFH_IBIO", "RADI_IBIO","EANA_IBIO","ETEC_IBIO", "PRG_IBIO","EFIS_IBIO","EDIG_IBIO","MMM_IBIO","IMED_IBIO","PPC_A1","SERA_IBIO","NEMA_IBIO","TMEM_IBIO","MAV1_IBIO","PPC_A2",    "ILC_IBIO","IMED2_IBIO","IMC_IBIO","MAV2_IBIO","FAV_IBIO","PFT_IBIO","FIP_IBIO","RNI_IBIO", "PDA_IBIO","LEGS_IBIO","ECOS_IBIO","BEST_IBIO","SSIS_IBIO","BMBM_IBIO","MINV_IBIO","HSAM_IBIO","TELE_IBIO","UCE1_IBIO","UCE2_IBIO","UCE3_IBIO","UCE4_IBIO"]  },
@@ -316,7 +761,27 @@ export const basesDeDatos: Record<string, Semestre[]> = {
       { id: "VME8", n: "Vinculación con el Medio 8", c: 2, a: "Troncal Profesional" },
       { id: "OPT6_LTI", n: "Optativa 6", c: 2, a: "Optativa" }
     ]}
-  ]
+  ],
+
+  // === Planes de estudios pendientes (solo referencia de nombre, completar por semestre al incorporar) ===
+  // "ilog_XXXX": [], // Ingeniería en Logística (Departamento de Mecatrónica, Logística y Biomédica)
+  // "ica_XXXX": [], // Ingeniería en Control y Automática (Departamento de Mecatrónica, Logística y Biomédica)
+  // "tmec_XXXX": [], // Tecnólogo en Mecatrónica Industrial (Departamento de Mecatrónica, Logística y Biomédica)
+  // "tindm_XXXX": [], // Tecnólogo Industrial Mecánico (Departamento de Mecatrónica, Logística y Biomédica)
+  // "idia_XXXX": [], // Licenciatura en Ingeniería de Datos e Inteligencia Artificial (Departamento de Tecnologías de la Información)
+  // "tinf_XXXX": [], // Tecnólogo en Informática (Departamento de Tecnologías de la Información)
+  // "tads_XXXX": [], // Tecnólogo en Análisis y Desarrollo de Sistemas (Departamento de Tecnologías de la Información)
+  // "laal_XXXX": [], // Licenciatura en Análisis Alimentario (Departamento de Alimentos)
+  // "lctl_XXXX": [], // Licenciatura en Ciencia y Tecnología de Lácteos (Departamento de Alimentos)
+  // "tquim_XXXX": [], // Tecnólogo Químico (Departamento de Alimentos)
+  // "tmspl_XXXX": [], // Tecnólogo en Manejo de Sistemas de Producción Lechera (Departamento de Alimentos)
+  // "tcga_XXXX": [], // Tecnólogo en Ciencias Gastronómicas y de Alimentación (Departamento de Alimentos)
+  // "iaam_XXXX": [], // Ingeniería Agroambiental (Departamento de Sostenibilidad Ambiental)
+  // "iads_XXXX": [], // Ingeniería en Agua y Desarrollo Sostenible (Departamento de Sostenibilidad Ambiental)
+  // "ier_XXXX": [], // Ingeniería en Energías Renovables (Departamento de Sostenibilidad Ambiental)
+  // "tca_XXXX": [], // Tecnólogo en Control Ambiental (Departamento de Sostenibilidad Ambiental)
+  // "tgeo_XXXX": [], // Tecnicatura en Geoprocesamiento (Departamento de Sostenibilidad Ambiental)
+  // "ljmc_XXXX": [], // Licenciatura en Jazz y Música Creativa (Departamento de Innovación y Emprendimientos)
 };
 
 export const configuracionSCP: Record<string, SCPConfig> = {
