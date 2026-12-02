@@ -1467,18 +1467,9 @@ export default function App() {
                     <p className="text-xs font-bold text-[var(--text)] m-0">
                       ¿Querés colaborar o que tu carrera aparezca en la malla?
                     </p>
-                    <p className="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
-                      Si querés aportar el plan de estudios de otra carrera de UTEC o colaborar con el desarrollo,
-                      contactame a{' '}
-                      <button
-                        type="button"
-                        onClick={() => setShowContactModal(true)}
-                        className="font-bold text-[var(--utec-cyan)] hover:underline cursor-pointer bg-transparent border-0 p-0 inline"
-                      >
-                        {CONTACT_EMAIL}
+                      {CONTACT_EMAIL}
                       </button>
-                      .
-                    </p>
+                   </p>
                   </div>
                   <button
                     type="button"
