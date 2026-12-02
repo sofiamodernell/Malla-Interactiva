@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calculator,Search, RotateCcw,  Share2, FileText, Link,  Check,  HelpCircle,  CheckCircle2, Clock,  Lock,  AlertCircle,  XCircle,  X,  StickyNote,  Save,ChevronLeft,ChevronRight,Github,BookOpen,ArrowRight,LogIn,LogOut,Menu,Mail,Copy,ExternalLink} from 'lucide-react';
+import {  Calculator,  Search,  RotateCcw,  Share2,  FileText,  Link,  Check,  HelpCircle,  CheckCircle2,  Clock,  Lock,  AlertCircle,  XCircle,  X,  StickyNote,  Save,  ChevronLeft,  ChevronRight,  Github,  BookOpen,  ArrowRight,  LogIn,  LogOut,  Menu,  Mail,  Copy,  ExternalLink} from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import {  doc,  onSnapshot,  serverTimestamp,  updateDoc,  collection,  query,  where,  increment,  getDoc,  setDoc} from 'firebase/firestore';
+import {  doc,  onSnapshot,  serverTimestamp,  updateDoc,  collection,  query,  where,  increment,getDoc,  setDoc} from 'firebase/firestore';
 import { signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, User } from 'firebase/auth';
-import { db, auth } from './firebase';
+import { db, auth, handleFirestoreError, OperationType } from './firebase';
 import { basesDeDatos, configuracionSCP, nombresCarreras, CARRERAS_UTEC } from './data';
 import { Materia, Semestre, MateriaEstado } from './types';
 import { parseSemesterReq, resolveRequirementSubjects, formatReqLabel } from './utils';
@@ -17,6 +17,28 @@ interface jsPDFWithAutoTable extends jsPDF {
   };
 }
 
+function generateSecureSessionId(): string {
+  if (typeof window !== 'undefined' && window.crypto) {
+    if (typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return `sess-${Date.now().toString(36)}`;
+}
+
+function parseSavedNotes(raw: string | null): Record<number, string> {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function App() {
   const [carreraActual, setCarreraActual] = useState('imec_2023');
   const [estadoMaterias, setEstadoMaterias] = useState<Map<string, MateriaEstado>>(new Map());
@@ -25,6 +47,7 @@ export default function App() {
   const [welcomeStep, setWelcomeStep] = useState(1);
   const [mockMateriaEstado, setMockMateriaEstado] = useState<number>(0);
   const [mockFocusId, setMockFocusId] = useState<string | null>(null);
+
   const [showCalculator, setShowCalculator] = useState(false);
   const [showDisponibles, setShowDisponibles] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
@@ -34,15 +57,16 @@ export default function App() {
   const [showContactModal, setShowContactModal] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [logoIdx, setLogoIdx] = useState(0);
+
   const CONTACT_EMAIL = 'sofia.modernell@estudiantes.utec.edu.uy';
   const handleCopyEmail = () => {
-  const markCopied = () => {
+    const markCopied = () => {
       setEmailCopied(true);
       setTimeout(() => setEmailCopied(false), 2500);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(CONTACT_EMAIL).then(markCopied).catch(() => {
-  const el = document.createElement('textarea');
+        const el = document.createElement('textarea');
         el.value = CONTACT_EMAIL;
         el.style.position = 'fixed';
         el.style.opacity = '0';
@@ -53,7 +77,7 @@ export default function App() {
         markCopied();
       });
     } else {
-  const el = document.createElement('textarea');
+      const el = document.createElement('textarea');
       el.value = CONTACT_EMAIL;
       el.style.position = 'fixed';
       el.style.opacity = '0';
@@ -65,40 +89,47 @@ export default function App() {
     }
   };
 
+  // In-app dialogs replacing native alert/confirm/prompt
   const [blockedNotice, setBlockedNotice] = useState<{ title: string; items: string[] } | null>(null);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showPdfModal, setShowPdfModal] = useState(false);
   const [pdfNombre, setPdfNombre] = useState('');
+
   const [user, setUser] = useState<User | null>(null);
   const [adminClickCount, setAdminClickCount] = useState(0);
   const [showLoginButton, setShowLoginButton] = useState(false);
-  const [notasSemestres, setNotasSemestres] = useState<Record<number, string>>(() => {
-  const saved = localStorage.getItem('notas_semestres_imec_2023');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [notasSemestres, setNotasSemestres] = useState<Record<number, string>>(() =>
+    parseSavedNotes(localStorage.getItem('notas_semestres_imec_2023'))
+  );
   const [semestreEditandoNota, setSemestreEditandoNota] = useState<number | null>(null);
   const [tempNota, setTempNota] = useState('');
   const [totalVisits, setTotalVisits] = useState<number | null>(null);
   const [liveUsers, setLiveUsers] = useState(0);
+
   const mallaRef = useRef<HTMLDivElement>(null);
   const shareMenuRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
   const baseUrl = import.meta.env.BASE_URL || '/';
+
   const scrollToSemester = (index: number) => {
     if (!mallaRef.current) return;
-  const semNodes = mallaRef.current.querySelectorAll('.semestre');
+    const semNodes = mallaRef.current.querySelectorAll('.semestre');
     if (semNodes.length === 0) return;
-  const clampedIndex = Math.max(0, Math.min(index, semNodes.length - 1));
+
+    const clampedIndex = Math.max(0, Math.min(index, semNodes.length - 1));
     setMobileSemIndex(clampedIndex);
-  const targetNode = semNodes[clampedIndex] as HTMLElement;
+    const targetNode = semNodes[clampedIndex] as HTMLElement;
     if (!targetNode) return;
-  const scrollContainer = mallaRef.current.closest('.main-content-scroll') || mallaRef.current.parentElement;
+
+    const scrollContainer = mallaRef.current.closest('.main-content-scroll') || mallaRef.current.parentElement;
     if (!scrollContainer) return;
+
     if (window.innerWidth < 768) {
-  const containerRect = scrollContainer.getBoundingClientRect();
-  const targetRect = targetNode.getBoundingClientRect();
-  const stickyOffset = 54;
-  const targetTop = scrollContainer.scrollTop + (targetRect.top - containerRect.top) - stickyOffset;
+      const containerRect = scrollContainer.getBoundingClientRect();
+      const targetRect = targetNode.getBoundingClientRect();
+      const stickyOffset = 54;
+      const targetTop = scrollContainer.scrollTop + (targetRect.top - containerRect.top) - stickyOffset;
       scrollContainer.scrollTo({
         top: Math.max(0, targetTop),
         left: 0,
@@ -106,9 +137,11 @@ export default function App() {
       });
       return;
     }
-  const wrapperStyle = window.getComputedStyle(mallaRef.current);
-  const paddingLeft = parseFloat(wrapperStyle.paddingLeft) || 0;
-  const targetLeft = targetNode.offsetLeft - paddingLeft;
+
+    const wrapperStyle = window.getComputedStyle(mallaRef.current);
+    const paddingLeft = parseFloat(wrapperStyle.paddingLeft) || 0;
+    const targetLeft = targetNode.offsetLeft - paddingLeft;
+
     scrollContainer.scrollTo({
       left: Math.max(0, targetLeft),
       top: scrollContainer.scrollTop,
@@ -118,18 +151,22 @@ export default function App() {
 
   const getCurrentSemesterIndex = (): number => {
     if (!mallaRef.current) return 0;
-  const semNodes = Array.from(mallaRef.current.querySelectorAll('.semestre')) as HTMLElement[];
+    const semNodes = Array.from(mallaRef.current.querySelectorAll('.semestre')) as HTMLElement[];
     if (semNodes.length === 0) return 0;
-  const scrollContainer = mallaRef.current.closest('.main-content-scroll') || mallaRef.current.parentElement;
+
+    const scrollContainer = mallaRef.current.closest('.main-content-scroll') || mallaRef.current.parentElement;
     if (!scrollContainer) return 0;
-  const currentScrollLeft = scrollContainer.scrollLeft;
-  const wrapperStyle = window.getComputedStyle(mallaRef.current);
-  const paddingLeft = parseFloat(wrapperStyle.paddingLeft) || 0;
+
+    const currentScrollLeft = scrollContainer.scrollLeft;
+    const wrapperStyle = window.getComputedStyle(mallaRef.current);
+    const paddingLeft = parseFloat(wrapperStyle.paddingLeft) || 0;
+
     let closestIndex = 0;
     let minDiff = Infinity;
+
     semNodes.forEach((node, i) => {
-  const nodeLeft = node.offsetLeft - paddingLeft;
-  const diff = Math.abs(nodeLeft - currentScrollLeft);
+      const nodeLeft = node.offsetLeft - paddingLeft;
+      const diff = Math.abs(nodeLeft - currentScrollLeft);
       if (diff < minDiff) {
         minDiff = diff;
         closestIndex = i;
@@ -214,8 +251,7 @@ export default function App() {
 
   // Load notes when career changes
   useEffect(() => {
-    const saved = localStorage.getItem(`notas_semestres_${carreraActual}`);
-    setNotasSemestres(saved ? JSON.parse(saved) : {});
+    setNotasSemestres(parseSavedNotes(localStorage.getItem(`notas_semestres_${carreraActual}`)));
   }, [carreraActual]);
 
   // Save notes when they change
@@ -226,13 +262,18 @@ export default function App() {
   }, [notasSemestres, carreraActual]);
 
   useEffect(() => {
+    if (!auth) return;
     return onAuthStateChanged(auth, (u) => setUser(u));
   }, []);
 
   // Visit Counter & Presence
   useEffect(() => {
+    if (!db) return;
+    const storedSession = sessionStorage.getItem('presence_session_id');
     const sessionId =
-      sessionStorage.getItem('presence_session_id') || Math.random().toString(36).substring(2, 15);
+      storedSession && /^[a-zA-Z0-9_-]{8,128}$/.test(storedSession)
+        ? storedSession
+        : generateSecureSessionId();
     sessionStorage.setItem('presence_session_id', sessionId);
 
     const incrementVisits = async () => {
@@ -245,23 +286,38 @@ export default function App() {
           await updateDoc(countersRef, { totalVisits: increment(1) });
         }
       } catch (err) {
+        if (err instanceof Error && err.message.toLowerCase().includes('insufficient permissions')) {
+          handleFirestoreError(err, OperationType.WRITE, 'stats/counters');
+        }
         console.warn('Could not increment visits:', err);
       }
     };
 
     incrementVisits();
 
-    const unsubscribeVisits = onSnapshot(doc(db, 'stats', 'counters'), (snap) => {
-      if (snap.exists()) {
-        setTotalVisits(snap.data().totalVisits);
+    const unsubscribeVisits = onSnapshot(
+      doc(db, 'stats', 'counters'),
+      (snap) => {
+        if (snap.exists()) {
+          setTotalVisits(snap.data().totalVisits);
+        }
+      },
+      (error) => {
+        if (error.message.toLowerCase().includes('insufficient permissions')) {
+          handleFirestoreError(error, OperationType.GET, 'stats/counters');
+        }
+        console.warn('Visits snapshot failed:', error);
       }
-    });
+    );
 
     const presenceRef = doc(db, 'presence', sessionId);
     const updatePresence = async () => {
       try {
         await setDoc(presenceRef, { lastSeen: serverTimestamp() });
       } catch (err) {
+        if (err instanceof Error && err.message.toLowerCase().includes('insufficient permissions')) {
+          handleFirestoreError(err, OperationType.WRITE, `presence/${sessionId}`);
+        }
         console.warn('Presence update failed:', err);
       }
     };
@@ -285,6 +341,9 @@ export default function App() {
         setLiveUsers(activeCount || 1);
       },
       (error) => {
+        if (error.message.toLowerCase().includes('insufficient permissions')) {
+          handleFirestoreError(error, OperationType.LIST, 'presence');
+        }
         console.warn('Presence snapshot failed:', error);
       }
     );
@@ -297,6 +356,7 @@ export default function App() {
   }, []);
 
   const handleTitleClick = () => {
+    if (!auth) return;
     const nextCount = adminClickCount + 1;
     setAdminClickCount(nextCount);
     if (nextCount >= 5) {
@@ -304,11 +364,12 @@ export default function App() {
       setAdminClickCount(0);
     }
     setTimeout(() => {
-      if (!auth.currentUser) setShowLoginButton(false);
+      if (!auth?.currentUser) setShowLoginButton(false);
     }, 10000);
   };
 
   const handleLogin = async () => {
+    if (!auth) return;
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
@@ -317,7 +378,10 @@ export default function App() {
     }
   };
 
-  const handleLogout = () => signOut(auth);
+  const handleLogout = () => {
+    if (!auth) return;
+    return signOut(auth);
+  };
 
   // Career & Curriculum Data
   const plan = useMemo(() => basesDeDatos[carreraActual] || [], [carreraActual]);
@@ -749,7 +813,7 @@ export default function App() {
         pdf.setFontSize(7);
         pdf.setFont('helvetica', 'normal');
         pdf.setTextColor(107, 114, 128);
-        pdf.text('UTEC · Reporte de avance académico (personal)', 14, 10);
+        pdf.text('UTEC · Reporte de avance académico (simulación personal)', 14, 10);
         pdf.setDrawColor(226, 232, 240);
         pdf.setLineWidth(0.3);
         pdf.line(14, 12, pageWidth - 14, 12);
@@ -773,11 +837,34 @@ export default function App() {
     const dataStr = `${carreraActual}|${JSON.stringify(Array.from(estadoMaterias.entries()))}`;
     const encoded = btoa(dataStr);
     const url = `${window.location.origin}${window.location.pathname}?data=${encoded}`;
-
-    navigator.clipboard.writeText(url).then(() => {
+    const markCopied = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    });
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(markCopied).catch(() => {
+        const el = document.createElement('textarea');
+        el.value = url;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        markCopied();
+      });
+    } else {
+      const el = document.createElement('textarea');
+      el.value = url;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      markCopied();
+    }
   };
 
   const confirmReset = () => {
@@ -833,9 +920,9 @@ export default function App() {
 
   const logoCandidates = useMemo(
     () => [
-      `${baseUrl}assets/Logo-UTEC_RGB_17daf5c6.png`,
-      './assets/Logo-UTEC_RGB_17daf5c6.png',
-      '/assets/Logo-UTEC_RGB_17daf5c6.png',
+      `${baseUrl}assets/aistudio/Logo-UTEC_RGB_17daf5c6.png`,
+      './assets/aistudio/Logo-UTEC_RGB_17daf5c6.png',
+      '/assets/aistudio/Logo-UTEC_RGB_17daf5c6.png',
     ],
     [baseUrl]
   );
@@ -1119,7 +1206,7 @@ export default function App() {
             <section
               className="utec-hero-banner px-4 sm:px-7 py-4 sm:py-8"
               style={{
-                backgroundImage: `url('${baseUrl}assets/trama-hero-mosaico_ee0195c5.svg'), url('./assets/trama-hero-mosaico_ee0195c5.svg')`,
+                backgroundImage: `url('${baseUrl}assets/aistudio/trama-hero-mosaico_ee0195c5.svg'), url('./assets/aistudio/trama-hero-mosaico_ee0195c5.svg')`,
               }}
             >
               <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
@@ -1467,9 +1554,18 @@ export default function App() {
                     <p className="text-xs font-bold text-[var(--text)] m-0">
                       ¿Querés colaborar o que tu carrera aparezca en la malla?
                     </p>
-                      {CONTACT_EMAIL}
+                    <p className="text-xs text-[var(--text-secondary)] m-0 leading-relaxed">
+                      Si querés aportar el plan de estudios de otra carrera de UTEC o colaborar con el desarrollo,
+                      contactame a{' '}
+                      <button
+                        type="button"
+                        onClick={() => setShowContactModal(true)}
+                        className="font-bold text-[var(--utec-cyan)] hover:underline cursor-pointer bg-transparent border-0 p-0 inline"
+                      >
+                        {CONTACT_EMAIL}
                       </button>
-                   </p>
+                      .
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -1507,6 +1603,7 @@ export default function App() {
                       {CONTACT_EMAIL}
                     </button>
                   </span>
+                  <span>Identidad visual basada en el Manual de Marca UTEC v2.1</span>
                 </div>
               </div>
             </footer>
