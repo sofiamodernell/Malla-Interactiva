@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
+// Register official UTEC typography from public/fonts respecting Vite BASE_URL
 const baseUrl = import.meta.env.BASE_URL || '/';
 const fontStyle = document.createElement('style');
 fontStyle.textContent = `
