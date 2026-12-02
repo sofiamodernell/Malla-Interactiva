@@ -1516,7 +1516,6 @@ export default function App() {
                       {CONTACT_EMAIL}
                     </button>
                   </span>
-                  <span>Identidad visual basada en el Manual de Marca UTEC v2.1</span>
                 </div>
               </div>
             </footer>
