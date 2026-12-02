@@ -115,4 +115,3 @@ export function formatReqLabel(
   }
   return `${reqId} (${verbMateria})`;
 }
-
