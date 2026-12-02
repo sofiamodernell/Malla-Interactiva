@@ -1,71 +1,85 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Global safety net
+    // Global default-deny safety net
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Validation helpers
+    // Core primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
     function isSignedIn() {
       return request.auth != null;
     }
 
     function isValidId(id) {
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSessionId(id) {
+      return id is string && id.size() >= 8 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
     function isAdmin() {
-      return isSignedIn() && (
+      return isSignedIn() && request.auth.token.email_verified == true && (
+        // BORRAR o cambiar (al subir a GitHub / usar tu propio Firebase): reemplazá este correo por el del administrador de tu proyecto
         request.auth.token.email == 'sofaaa163@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
 
-    function isValidTip(data) {
-      return data.content is string && data.content.size() <= 500 &&
-             data.createdAt == request.time &&
-             data.author is string && 
-             data.author.matches('^[a-z]+\\.[a-z]+$') &&
-             data.approved == false;
+    // Validation helpers
+    function isValidStats(data) {
+      return data.keys().hasAll(['totalVisits']) &&
+             data.keys().hasOnly(['totalVisits']) &&
+             data.totalVisits is int &&
+             data.totalVisits >= 1;
     }
 
-    match /tips/{tipId} {
-      // Allow everyone to list approved tips
-      allow list: if resource.data.approved == true || isAdmin();
-      allow get: if isValidId(tipId) && (resource.data.approved == true || isAdmin());
-      
-      // Allow creation only if data is valid and initialized as NOT approved
-      allow create: if isValidId(tipId) && isValidTip(request.resource.data);
+    function isValidPresence(data) {
+      return data.keys().hasAll(['lastSeen']) &&
+             data.keys().hasOnly(['lastSeen']) &&
+             data.lastSeen == request.time;
+    }
 
-      // Only admin can approve or delete tips
-      allow update: if isAdmin() && 
-                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']);
-      
+    // Global visit counter (/stats/counters)
+    match /stats/{docId} {
+      allow get: if docId == 'counters';
+      allow list: if false;
+      allow create: if docId == 'counters' &&
+                    isValidStats(incoming()) &&
+                    incoming().totalVisits == 1;
+      allow update: if docId == 'counters' &&
+                    isValidStats(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits']) &&
+                    incoming().totalVisits == existing().totalVisits + 1;
+      allow delete: if false;
+    }
+
+    // Concurrent session presence (/presence/{sessionId})
+    match /presence/{sessionId} {
+      allow list: if true;
+      allow get: if isValidSessionId(sessionId);
+      allow create: if isValidSessionId(sessionId) &&
+                    isValidPresence(incoming());
+      allow update: if isValidSessionId(sessionId) &&
+                    isValidPresence(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['lastSeen']);
       allow delete: if isAdmin();
     }
 
-    match /stats/{docId} {
-      allow read: if true;
-      allow create: if docId == 'counters' && 
-                    request.resource.data.keys().hasAll(['totalVisits']) &&
-                    request.resource.data.totalVisits == 1;
-      allow update: if docId == 'counters' && 
-                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['totalVisits']) &&
-                    request.resource.data.totalVisits == resource.data.totalVisits + 1;
-    }
-
-    match /presence/{sessionId} {
-      allow list: if true;
-      allow get: if isValidId(sessionId);
-      allow write: if isValidId(sessionId) && 
-                   request.resource.data.keys().hasAll(['lastSeen']) &&
-                   request.resource.data.lastSeen == request.time;
-    }
-
-    // Admins collection
+    // Registered admins (/admins/{userId})
     match /admins/{userId} {
-      allow read: if isSignedIn();
+      allow get: if isValidId(userId) && isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
     }
   }
 }
