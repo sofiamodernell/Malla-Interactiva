@@ -1593,17 +1593,7 @@ export default function App() {
                 </div>
 
                 <div className="pt-2 border-t border-[var(--border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs">
-                  <span>
-                    Contacto:{' '}
-                    <button
-                      type="button"
-                      onClick={() => setShowContactModal(true)}
-                      className="font-bold text-[var(--utec-cyan)] hover:underline cursor-pointer bg-transparent border-0 p-0 inline"
-                    >
-                      {CONTACT_EMAIL}
-                    </button>
-                  </span>
-                  <span>Identidad visual basada en el Manual de Marca UTEC v2.1</span>
+               
                 </div>
               </div>
             </footer>
