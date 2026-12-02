@@ -29,8 +29,6 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && request.auth.token.email_verified == true && (
-        // BORRAR o cambiar (al subir a GitHub / usar tu propio Firebase): reemplazá este correo por el del administrador de tu proyecto
-        request.auth.token.email == 'sofaaa163@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
