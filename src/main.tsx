@@ -35,20 +35,6 @@ fontStyle.textContent = `
     font-style: normal;
     font-display: swap;
   }
-  @font-face {
-    font-family: 'UTECBrand';
-    src: url('${baseUrl}fonts/utec_liviana_3.0.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'UTECBrand';
-    src: url('${baseUrl}fonts/utec_gruesa_3.0.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
 `;
 document.head.appendChild(fontStyle);
 
