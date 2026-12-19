@@ -52,19 +52,7 @@ export default function FooterSection({ contactEmail, onOpenContact }: FooterSec
               Los datos de asignaturas, créditos y previas provienen de los planes de estudio públicos vigentes.
               Verificá siempre tu escolaridad oficial en el <strong>Portal Académico de UTEC</strong>.
             </p>
-            <p className="leading-relaxed">
-              <strong>Nota:</strong> Los créditos y previas por materia de{' '}
-              <strong>Ingeniería en Logística</strong> y{' '}
-              <strong>Licenciatura en Análisis Alimentario</strong> son referenciales. Si tenés el plan completo,{' '}
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="font-bold text-[var(--utec-cyan)] hover:underline cursor-pointer bg-transparent border-0 p-0 inline"
-              >
-                contactame y enviámelo por correo
-              </button>
-              .
-            </p>
+               
           </div>
         </div>
       </footer>
