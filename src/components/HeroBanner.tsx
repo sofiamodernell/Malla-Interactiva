@@ -32,7 +32,7 @@ export default function HeroBanner({
     <section
       className="utec-hero-banner px-4 sm:px-7 py-4 sm:py-8"
       style={{
-        backgroundImage: `url('${baseUrl}assets/aistudio/trama-hero-mosaico_ee0195c5.svg'), url('./assets/aistudio/trama-hero-mosaico_ee0195c5.svg')`,
+        backgroundImage: `url('${baseUrl}assets/trama-hero-mosaico_ee0195c5.svg'), url('./assets/trama-hero-mosaico_ee0195c5.svg')`,
       }}
     >
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
