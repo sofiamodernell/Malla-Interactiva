@@ -11,7 +11,7 @@ export interface DepartamentoUTEC {
 }
 
 /**
- * Departamentos oficiales 
+ * Departamentos académicos oficiales según el Manual de Identidad Visual UTEC v2.1 (Sección A.4, pág. 10)
  */
 export const DEPARTAMENTOS_UTEC: Record<DepartamentoUTEC['id'], DepartamentoUTEC> = {
   ti: {
@@ -119,7 +119,7 @@ export const CARRERAS_UTEC: Record<string, CareerMeta> = {
     id: 'ilog',
     prefix: 'Ingeniería en',
     name: 'Logística',
-    plan: 'Plan pendiente',
+    plan: 'Plan vigente · cr. ref.',
     departmentId: 'mlb',
     department: DEPARTAMENTOS_UTEC.mlb.nombre,
     departmentColor: DEPARTAMENTOS_UTEC.mlb.color,
@@ -129,7 +129,7 @@ export const CARRERAS_UTEC: Record<string, CareerMeta> = {
       isologoColor: DEPARTAMENTOS_UTEC.mlb.color,
       varianteLogo: 'isotipo_circular_blanco',
     },
-    disponible: false,
+    disponible: true,
   },
   ica: {
     id: 'ica',
@@ -247,11 +247,11 @@ export const CARRERAS_UTEC: Record<string, CareerMeta> = {
   },
 
   // === Departamento de Alimentos (#DE7A27) ===
-  laal: {
-    id: 'laal',
+  laal_2022: {
+    id: 'laal_2022',
     prefix: 'Licenciatura en',
     name: 'Análisis Alimentario',
-    plan: 'Plan pendiente',
+    plan: 'Plan 2022 · cr. ref.',
     departmentId: 'alimentos',
     department: DEPARTAMENTOS_UTEC.alimentos.nombre,
     departmentColor: DEPARTAMENTOS_UTEC.alimentos.color,
@@ -261,7 +261,7 @@ export const CARRERAS_UTEC: Record<string, CareerMeta> = {
       isologoColor: DEPARTAMENTOS_UTEC.alimentos.color,
       varianteLogo: 'isotipo_circular_blanco',
     },
-    disponible: false,
+    disponible: true,
   },
   lctl: {
     id: 'lctl',
@@ -411,21 +411,53 @@ export const CARRERAS_UTEC: Record<string, CareerMeta> = {
   },
 
   // === Departamento de Innovación y Emprendimientos (#F6CA21) ===
-  ljmc: {
-    id: 'ljmc',
+  ljmc_2025_perf: {
+    id: 'ljmc_2025_perf',
     prefix: 'Licenciatura en',
-    name: 'Jazz y Música Creativa',
-    plan: 'Plan pendiente',
+    name: 'Jazz y Música Creativa — Performance Musical',
+    plan: 'Plan 2025',
     departmentId: 'innovacion',
     department: DEPARTAMENTOS_UTEC.innovacion.nombre,
     departmentColor: DEPARTAMENTOS_UTEC.innovacion.color,
     firma: {
       textoRegular: 'Licenciatura en',
-      textoBold: 'Jazz y Música Creativa',
+      textoBold: 'Jazz y Música Creativa (Performance)',
       isologoColor: DEPARTAMENTOS_UTEC.innovacion.color,
       varianteLogo: 'isotipo_circular_blanco',
     },
-    disponible: false,
+    disponible: true,
+  },
+  ljmc_2025_comp: {
+    id: 'ljmc_2025_comp',
+    prefix: 'Licenciatura en',
+    name: 'Jazz y Música Creativa — Composición y Arreglos',
+    plan: 'Plan 2025',
+    departmentId: 'innovacion',
+    department: DEPARTAMENTOS_UTEC.innovacion.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.innovacion.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Jazz y Música Creativa (Composición)',
+      isologoColor: DEPARTAMENTOS_UTEC.innovacion.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: true,
+  },
+  ljmc_2025_son: {
+    id: 'ljmc_2025_son',
+    prefix: 'Licenciatura en',
+    name: 'Jazz y Música Creativa — Sonido y Producción Musical',
+    plan: 'Plan 2025',
+    departmentId: 'innovacion',
+    department: DEPARTAMENTOS_UTEC.innovacion.nombre,
+    departmentColor: DEPARTAMENTOS_UTEC.innovacion.color,
+    firma: {
+      textoRegular: 'Licenciatura en',
+      textoBold: 'Jazz y Música Creativa (Sonido)',
+      isologoColor: DEPARTAMENTOS_UTEC.innovacion.color,
+      varianteLogo: 'isotipo_circular_blanco',
+    },
+    disponible: true,
   },
 };
 
@@ -442,22 +474,45 @@ export const nombresCarreras: Record<string, { titulo: string; subtitulo: string
     logo: "ibio_logo.jpg",
     departamento: "mlb",
   },
+  "ilog": {
+    titulo: "ILOG_PLAN_VIGENTE",
+    subtitulo: "INGENIERÍA_EN_LOGÍSTICA // UTEC",
+    departamento: "mlb",
+  },
   "lti_2024": {
     titulo: "LTI_PLAN_2024",
     subtitulo: "LICENCIATURA_TECNOLOGÍAS_DE_LA_INFORMACIÓN // UTEC",
     logo: "lti_logo.png",
     departamento: "ti",
   },
+  "ljmc_2025_perf": {
+    titulo: "LJMC_PLAN_2025_PERF",
+    subtitulo: "LICENCIATURA_JAZZ_Y_MÚSICA_CREATIVA_PERFORMANCE // UTEC",
+    departamento: "innovacion",
+  },
+  "ljmc_2025_comp": {
+    titulo: "LJMC_PLAN_2025_COMP",
+    subtitulo: "LICENCIATURA_JAZZ_Y_MÚSICA_CREATIVA_COMPOSICIÓN // UTEC",
+    departamento: "innovacion",
+  },
+  "ljmc_2025_son": {
+    titulo: "LJMC_PLAN_2025_SON",
+    subtitulo: "LICENCIATURA_JAZZ_Y_MÚSICA_CREATIVA_SONIDO // UTEC",
+    departamento: "innovacion",
+  },
+  "laal_2022": {
+    titulo: "LAAL_PLAN_2022",
+    subtitulo: "LICENCIATURA_EN_ANÁLISIS_ALIMENTARIO // UTEC",
+    departamento: "alimentos",
+  },
 
   // === Carreras con plan de estudios pendiente (descomentar al cargar plan) ===
-  // "ilog_XXXX": { titulo: "ILOG_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_LOGÍSTICA // UTEC", departamento: "mlb" },
   // "ica_XXXX": { titulo: "ICA_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_CONTROL_Y_AUTOMÁTICA // UTEC", departamento: "mlb" },
   // "tmec_XXXX": { titulo: "TMEC_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_MECATRÓNICA_INDUSTRIAL // UTEC", departamento: "mlb" },
   // "tindm_XXXX": { titulo: "TINDM_PLAN_XXXX", subtitulo: "TECNÓLOGO_INDUSTRIAL_MECÁNICO // UTEC", departamento: "mlb" },
   // "idia_XXXX": { titulo: "IDIA_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_INGENIERÍA_DE_DATOS_E_IA // UTEC", departamento: "ti" },
   // "tinf_XXXX": { titulo: "TINF_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_INFORMÁTICA // UTEC", departamento: "ti" },
   // "tads_XXXX": { titulo: "TADS_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_ANÁLISIS_Y_DESARROLLO_DE_SISTEMAS // UTEC", departamento: "ti" },
-  // "laal_XXXX": { titulo: "LAAL_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_ANÁLISIS_ALIMENTARIO // UTEC", departamento: "alimentos" },
   // "lctl_XXXX": { titulo: "LCTL_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_CIENCIA_Y_TECNOLOGÍA_DE_LÁCTEOS // UTEC", departamento: "alimentos" },
   // "tquim_XXXX": { titulo: "TQUIM_PLAN_XXXX", subtitulo: "TECNÓLOGO_QUÍMICO // UTEC", departamento: "alimentos" },
   // "tmspl_XXXX": { titulo: "TMSPL_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_MANEJO_DE_SISTEMAS_DE_PRODUCCIÓN_LECHERA // UTEC", departamento: "alimentos" },
@@ -467,8 +522,89 @@ export const nombresCarreras: Record<string, { titulo: string; subtitulo: string
   // "ier_XXXX": { titulo: "IER_PLAN_XXXX", subtitulo: "INGENIERÍA_EN_ENERGÍAS_RENOVABLES // UTEC", departamento: "ambiental" },
   // "tca_XXXX": { titulo: "TCA_PLAN_XXXX", subtitulo: "TECNÓLOGO_EN_CONTROL_AMBIENTAL // UTEC", departamento: "ambiental" },
   // "tgeo_XXXX": { titulo: "TGEO_PLAN_XXXX", subtitulo: "TECNICATURA_EN_GEOPROCESAMIENTO // UTEC", departamento: "ambiental" },
-  // "ljmc_XXXX": { titulo: "LJMC_PLAN_XXXX", subtitulo: "LICENCIATURA_EN_JAZZ_Y_MÚSICA_CREATIVA // UTEC", departamento: "innovacion" },
 };
+
+// Tramo Tecnólogo común (Semestres 1–6 = 296 cr.: 264 cr. obligatorios + 10 cr. Orquesta + 12 cr. Optativas + 10 cr. Extracurriculares)
+// Plan versión 2025 — Resolución CDC N° 340/25
+const ljmcTramoTecnologo: Semestre[] = [
+  { sem: 1, materias: [
+    { id: "IP1_LJMC", n: "Instrumento Principal 1", c: 3, a: "Troncal Académica" },
+    { id: "ETIA1_LJMC", n: "Elementos Técnicos de Improvisación Aplicados 1", c: 6, a: "Troncal Académica" },
+    { id: "ET1_LJMC", n: "Elementos Técnicos 1", c: 6, a: "Troncal Académica" },
+    { id: "ENS1_LJMC", n: "Ensamble 1", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "EA1_LJMC", n: "Entrenamiento Auditivo 1", c: 5, a: "Soporte" },
+    { id: "IC1_LJMC", n: "Instrumento Complementario 1", c: 3, a: "Soporte" },
+    { id: "HJAZ_LJMC", n: "Historia del Jazz", c: 5, a: "Soporte" },
+    { id: "SAM_LJMC", n: "Sonido y Acústica Musical", c: 5, a: "Soporte" },
+    { id: "ORQ1_LJMC", n: "Orquesta 1", c: 5, a: "Troncal de Formación Profesional" },
+    { id: "PE1_LJMC", n: "Programas Especiales 1", c: 2, a: "Otro" },
+    { id: "ING1_LJMC", n: "Inglés 1", c: 4, a: "Idiomas" }
+  ]},
+  { sem: 2, materias: [
+    { id: "IP2_LJMC", n: "Instrumento Principal 2", c: 3, a: "Troncal Académica", reqExamen: ["IP1_LJMC"] },
+    { id: "IMP1_LJMC", n: "Improvisación 1", c: 6, a: "Troncal Académica", reqExamen: ["ETIA1_LJMC"] },
+    { id: "ET2_LJMC", n: "Elementos Técnicos 2", c: 6, a: "Troncal Académica", reqExamen: ["ET1_LJMC"] },
+    { id: "TIAM1_LJMC", n: "Tecnología e Informática Aplicada a la Música 1", c: 5, a: "Troncal Académica", reqExamen: ["SAM_LJMC"] },
+    { id: "ENS2_LJMC", n: "Ensamble 2", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "ORQ2_LJMC", n: "Orquesta 2", c: 5, a: "Troncal de Formación Profesional" },
+    { id: "EA2_LJMC", n: "Entrenamiento Auditivo 2", c: 5, a: "Soporte", reqExamen: ["EA1_LJMC"] },
+    { id: "IC2_LJMC", n: "Instrumento Complementario 2", c: 3, a: "Soporte", reqExamen: ["IC1_LJMC"] },
+    { id: "HMS_LJMC", n: "Historia de la Música Sudamericana", c: 5, a: "Soporte", reqExamen: ["HJAZ_LJMC"] },
+    { id: "OPT1_LJMC", n: "Optativa TJMC 1 (ej. Ensamble Vocal)", c: 3, a: "Optativa" },
+    { id: "PE2_LJMC", n: "Programas Especiales 2", c: 2, a: "Otro" },
+    { id: "ING2_LJMC", n: "Inglés 2", c: 4, a: "Idiomas" }
+  ]},
+  { sem: 3, materias: [
+    { id: "IP3_LJMC", n: "Instrumento Principal 3", c: 3, a: "Troncal Académica", reqExamen: ["IP2_LJMC", "ETIA1_LJMC", "EA1_LJMC", "ET1_LJMC"] },
+    { id: "ETIA2_LJMC", n: "Elementos Técnicos de Improvisación Aplicados 2", c: 6, a: "Troncal Académica", reqExamen: ["IMP1_LJMC"] },
+    { id: "ET3_LJMC", n: "Elementos Técnicos 3", c: 6, a: "Troncal Académica", reqExamen: ["ET2_LJMC"] },
+    { id: "TIAM2_LJMC", n: "Tecnología e Informática Aplicada a la Música 2", c: 5, a: "Troncal Académica", reqExamen: ["TIAM1_LJMC"] },
+    { id: "REMFS1_LJMC", n: "Raíces y Evolución de la Música Folklórica Sudamericana 1", c: 9, a: "Troncal Académica", reqExamen: ["HMS_LJMC"] },
+    { id: "ENS3_LJMC", n: "Ensamble 3", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "EA3_LJMC", n: "Entrenamiento Auditivo 3", c: 5, a: "Soporte", reqExamen: ["EA2_LJMC"] },
+    { id: "OPT2_LJMC", n: "Optativa TJMC 2 (ej. Ensamble Mús. Popular)", c: 3, a: "Optativa" },
+    { id: "PE3_LJMC", n: "Programas Especiales 3", c: 2, a: "Otro" },
+    { id: "ING3_LJMC", n: "Inglés 3", c: 4, a: "Idiomas" }
+  ]},
+  { sem: 4, materias: [
+    { id: "IP4_LJMC", n: "Instrumento Principal 4", c: 3, a: "Troncal Académica", reqExamen: ["IP3_LJMC", "IMP1_LJMC", "EA2_LJMC", "ET2_LJMC"] },
+    { id: "IMP2_LJMC", n: "Improvisación 2", c: 6, a: "Troncal Académica", reqExamen: ["ETIA2_LJMC"] },
+    { id: "TREAR_LJMC", n: "Técnicas de Rearmonización", c: 6, a: "Troncal Académica", reqExamen: ["ET3_LJMC"] },
+    { id: "REMFS2_LJMC", n: "Raíces y Evolución de la Música Folklórica Sudamericana 2", c: 9, a: "Troncal Académica", reqExamen: ["REMFS1_LJMC"] },
+    { id: "ENS4_LJMC", n: "Ensamble 4", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "TME_LJMC", n: "Taller de Medios Electroacústicos", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["TIAM2_LJMC"] },
+    { id: "EA4_LJMC", n: "Entrenamiento Auditivo 4", c: 5, a: "Soporte", reqExamen: ["EA3_LJMC"] },
+    { id: "OPT3_LJMC", n: "Optativa TJMC 3 (ej. Entrenamiento Rítmico)", c: 3, a: "Optativa" },
+    { id: "PE4_LJMC", n: "Programas Especiales 4", c: 2, a: "Otro" },
+    { id: "ING4_LJMC", n: "Inglés 4", c: 4, a: "Idiomas" }
+  ]},
+  { sem: 5, materias: [
+    { id: "IP5_LJMC", n: "Instrumento Principal 5", c: 3, a: "Troncal Académica", reqExamen: ["IP4_LJMC", "ETIA2_LJMC", "EA3_LJMC", "ET3_LJMC"] },
+    { id: "IMPAA_LJMC", n: "Improvisación Aplicada al Acompañamiento", c: 6, a: "Troncal Académica", reqExamen: ["IMP2_LJMC"] },
+    { id: "PFC_LJMC", n: "Proyecto Final Comunitario", c: 4, a: "Troncal Académica", reqExamen: ["ENS4_LJMC", "IMP2_LJMC", "IP4_LJMC", "TREAR_LJMC", "REMFS2_LJMC", "TIAM2_LJMC"] },
+    { id: "MIA_LJMC", n: "Metodología de Investigación Artística", c: 4, a: "Troncal Académica", reqExamen: ["ENS4_LJMC", "IMP2_LJMC", "IP2_LJMC", "TREAR_LJMC", "REMFS2_LJMC"] },
+    { id: "ENS5_LJMC", n: "Ensamble 5", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "TDS_LJMC", n: "Taller de Diseño Sonoro", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["TME_LJMC"] },
+    { id: "COMP1_LJMC", n: "Composición 1", c: 6, a: "Troncal de Formación Profesional", reqExamen: ["TREAR_LJMC", "IC2_LJMC", "IP2_LJMC", "IMP1_LJMC", "EA2_LJMC"] },
+    { id: "ARRE1_LJMC", n: "Arreglos y Orquestación 1", c: 6, a: "Troncal de Formación Profesional", reqExamen: ["TREAR_LJMC", "IC2_LJMC", "IP2_LJMC", "IMP1_LJMC", "EA2_LJMC"] },
+    { id: "PE5_LJMC", n: "Programas Especiales 5", c: 2, a: "Otro" },
+    { id: "ING5_LJMC", n: "Inglés 5", c: 4, a: "Idiomas" }
+  ]},
+  { sem: 6, materias: [
+    { id: "IP6_LJMC", n: "Instrumento Principal 6", c: 3, a: "Troncal Académica", reqExamen: ["IP5_LJMC", "IMP2_LJMC"] },
+    { id: "IMP3_LJMC", n: "Improvisación 3", c: 6, a: "Troncal Académica", reqExamen: ["IMPAA_LJMC"] },
+    { id: "PFCT_LJMC", n: "Proyecto Final Comunitario - Tutoría", c: 5, a: "Troncal Académica", reqExamen: ["PFC_LJMC"] },
+    { id: "IIM_LJMC", n: "Introducción a la Investigación en Música", c: 5, a: "Troncal Académica", reqExamen: ["MIA_LJMC"] },
+    { id: "ENS6_LJMC", n: "Ensamble 6", c: 4, a: "Troncal de Formación Profesional" },
+    { id: "COMP2_LJMC", n: "Composición 2", c: 6, a: "Troncal de Formación Profesional", reqExamen: ["COMP1_LJMC"] },
+    { id: "ARRE2_LJMC", n: "Arreglos y Orquestación 2", c: 6, a: "Troncal de Formación Profesional", reqExamen: ["ARRE1_LJMC"] },
+    { id: "TEC_EC_LJMC", n: "Taller de Escucha Crítica", c: 5, a: "Soporte", reqExamen: ["TDS_LJMC"] },
+    { id: "OPT4_LJMC", n: "Optativa TJMC 4 (ej. Pedagogía / Orquesta)", c: 3, a: "Optativa" },
+    { id: "EXTRA_LJMC", n: "Actividades Extracurriculares (TJMC)", c: 10, a: "Otro" },
+    { id: "PE6_LJMC", n: "Programas Especiales 6", c: 2, a: "Otro" },
+    { id: "ING6_LJMC", n: "Inglés 6", c: 4, a: "Idiomas" }
+  ]}
+];
 
 export const basesDeDatos: Record<string, Semestre[]> = {
   "imec_2023": [
@@ -548,27 +684,27 @@ export const basesDeDatos: Record<string, Semestre[]> = {
     ]},
     { sem: 8, materias: [
       { id: "PYES", n: "Probabilidad y Estadística", c: 5, a: "Ciencias Básicas", reqExamen:["SEM_6"] },
-      { id: "MNPI", n: "Métodos Númericos para Ingeniería", c: 7, a: "Soporte", reqCurso: ["MAT4"], reqExamen:["SEM_6"]},
+      { id: "MNPI", n: "Métodos Numéricos para Ingeniería", c: 7, a: "Soporte", reqCurso: ["MAT4"], reqExamen:["SEM_6"]},
       { id: "PRDS", n: "Procesamiento de Señales", c: 7, a: "Telemática", reqExamen:["SEM_6"]},
-      { id: "MDSA", n: "Mantenimiento de Sistemas Automaizados", c: 6, a: "Mecánica", reqCurso: ["SEMB"], reqExamen:["SEM_6"]},
-      { id: "SCAP", n: "Sistemas de Control Aplicados ", c: 7, a: "Mecatrónica", reqCurso: ["EPOT"], reqExamen:["SEM_6"]},
+      { id: "MDSA", n: "Mantenimiento de Sistemas Automatizados", c: 6, a: "Mecánica", reqCurso: ["SEMB"], reqExamen:["SEM_6"]},
+      { id: "SCAP", n: "Sistemas de Control Aplicados", c: 7, a: "Mecatrónica", reqCurso: ["EPOT"], reqExamen:["SEM_6"]},
       { id: "TDM2", n: "Tecnologías de Materiales 2", c: 6, a: "Mecánica", reqExamen: ["SEM_6"] },
       { id: "ING8", n: "Inglés 8", c: 4, a: "Idiomas", reqExamen:["ING7"] },
       { id: "PE8", n: "Programas Especiales 8", c: 2, a: "Otro", reqExamen:["PE7"] }
     ]},
     { sem: 9, materias: [
-      { id: "DMEC", n: "Diseño Mecatónico", c: 7, a: "Mecatrónica", reqCurso: ["SCAP","MDSA"], reqExamen: ["SEM_7"] },
-      { id: "RBIN", n: "Robótica Industrial ", c: 7, a: "Mecatrónica", reqCurso: ["SCAP"] , reqExamen:["SEM_7"]},
-      { id: "MIAC", n: "Manufactura Asistida por Computador ", c: 5, a: "Soporte", reqExamen:["SEM_7"] },
-      { id: "CPIN", n: "Costos para Ingeniería ", c: 5, a: "Soporte" , reqExamen:["SEM_7"]},
+      { id: "DMEC", n: "Diseño Mecatrónico", c: 7, a: "Mecatrónica", reqCurso: ["SCAP","MDSA"], reqExamen: ["SEM_7"] },
+      { id: "RBIN", n: "Robótica Industrial", c: 7, a: "Mecatrónica", reqCurso: ["SCAP"] , reqExamen:["SEM_7"]},
+      { id: "MIAC", n: "Manufactura Asistida por Computador", c: 5, a: "Soporte", reqExamen:["SEM_7"] },
+      { id: "CPIN", n: "Costos para Ingeniería", c: 5, a: "Soporte" , reqExamen:["SEM_7"]},
       { id: "OPT1", n: "Optativa 1", c: 6, a: "Optativa", reqExamen:["SEM_7"] },
       { id: "PFG1", n: "Proyecto Final de Grado 1", c: 8, a: "Competencias" , reqExamen:["SEM_8"]},
       { id: "ING9", n: "Inglés 9", c: 4, a: "Idiomas", reqExamen:["ING8"] },
       { id: "PE9", n: "Programas Especiales 9", c: 2, a: "Otro", reqExamen:["PE8"] }
     ]},
     { sem: 10, materias: [
-      { id: "GCAL", n: "Gestion de Calidad", c: 5, a: "Soporte" , reqExamen:["SEM_8"]},
-      { id: "GIAM", n: "Gestion de Impacto Ambiental ", c: 5, a: "Soporte" , reqExamen:["SEM_8"]},
+      { id: "GCAL", n: "Gestión de Calidad", c: 5, a: "Soporte" , reqExamen:["SEM_8"]},
+      { id: "GIAM", n: "Gestión de Impacto Ambiental", c: 5, a: "Soporte" , reqExamen:["SEM_8"]},
       { id: "SICF", n: "Sistemas Inteligentes y Ciberfísicos", c: 7, a: "Mecatrónica", reqExamen: ["SEM_8"] },
       { id: "OPT2", n: "Optativa 2", c: 6, a: "Optativa", reqExamen: ["SEM_8"]},
       { id: "PFG2", n: "Proyecto Final de Grado 2", c: 8, a: "Competencias", reqExamen: ["SEM_8","OPT1","CPIN","MIAC","PFG1"] },
@@ -626,7 +762,7 @@ export const basesDeDatos: Record<string, Semestre[]> = {
     { sem: 6, materias: [
       { id: "ILC_IBIO", n: "Instrumental de Laboratorio Clínico", c: 9, a: "General", reqCurso: ["QOB_IBIO", "IHOS_IBIO"] },
       { id: "IMED2_IBIO", n: "Informática Médica", c: 8, a: "Informática", reqCurso: ["PRG_IBIO", "EFIS_IBIO","IMED_IBIO"] },
-      { id: "IMC_IBIO", n: "Instrumentación Médica Complemplementaria", c: 10, a: "General", reqCurso: ["ETEC_IBIO", "IHOS_IBIO", "EFIS_IBIO","IMED_IBIO"] },
+      { id: "IMC_IBIO", n: "Instrumentación Médica Complementaria", c: 10, a: "General", reqCurso: ["ETEC_IBIO", "IHOS_IBIO", "EFIS_IBIO","IMED_IBIO"] },
       { id: "MAV2_IBIO", n: "Matemática Avanzada II", c: 9, a: "Básicas", reqCurso: ["MAV1_IBIO"] },
       { id: "FAV_IBIO", n: "Física Avanzada", c: 8, a: "Básicas", reqCurso: ["RADI_IBIO","ETEC_IBIO"] },
       { id: "PFT_IBIO", n: "Proyecto Final Tecnólogo", c: 8, a: "Competencias", reqExamen: ["AAGA_IBIO","MEC_IBIO","QGI_IBIO","TIT1_IBIO", "SS_IBIO","NCEA_IBIO","EMAG_IBIO","QOB_IBIO","TIT2_IBIO","AFH_IBIO", "RADI_IBIO","EANA_IBIO","ETEC_IBIO", "PRG_IBIO","EFIS_IBIO","EDIG_IBIO","MMM_IBIO","IMED_IBIO","PPC_A1","SERA_IBIO","NEMA_IBIO","TMEM_IBIO","MAV1_IBIO","PPC_A2","ILC_IBIO","IMED2_IBIO","IMC_IBIO"]},
@@ -647,7 +783,7 @@ export const basesDeDatos: Record<string, Semestre[]> = {
       { id: "SSIS_IBIO", n: "Señales y Sistemas", c: 8, a: "Electrónica", reqCurso: ["EFIS_IBIO","EDIG_IBIO","MAV2_IBIO"] },
       { id: "BMBM_IBIO", n: "Biomecánica y Biomateriales", c: 7, a: "Mecánica", reqCurso: ["AFH_IBIO", "MMM_IBIO"] },
       { id: "MINV_IBIO", n: "Metodología de la Investigación", c: 5, a: "Soporte", reqCurso: ["FAV_IBIO","FIP_IBIO"] },
-      { id: "HSAM_IBIO", n: "Higiene y Seguidad en Ambientes Hospitarios", c: 5, a: "Soporte", reqCurso:["FIP_IBIO","LEGS_IBIO"] },
+      { id: "HSAM_IBIO", n: "Higiene y Seguridad en Ambientes Hospitalarios", c: 5, a: "Soporte", reqCurso:["FIP_IBIO","LEGS_IBIO"] },
       { id: "ING8_IBIO", n: "Inglés 8", c: 4, a: "Idiomas", reqExamen: ["ING7_IBIO"] },
       { id: "PE8_IBIO", n: "Programas Especiales 8", c: 2, a: "Otros", reqExamen: ["PE7_IBIO"] }
     ]},
@@ -763,15 +899,269 @@ export const basesDeDatos: Record<string, Semestre[]> = {
     ]}
   ],
 
+  "ljmc_2025_perf": [
+    ...ljmcTramoTecnologo,
+    { sem: 7, materias: [
+      { id: "IP7_LJMC", n: "Instrumento Principal 7", c: 3, a: "Troncal Académica", reqExamen: ["IP6_LJMC", "ENS6_LJMC", "IMP3_LJMC", "EA3_LJMC", "ING3_LJMC"] },
+      { id: "IMP4_LJMC", n: "Improvisación 4", c: 6, a: "Troncal Académica", reqExamen: ["IMP3_LJMC", "IP6_LJMC", "ENS6_LJMC", "EA3_LJMC", "ING3_LJMC"] },
+      { id: "TAISJ_LJMC", n: "Transcripción, Análisis e Interpretación de Solos de Jazz", c: 5, a: "Troncal Académica", reqExamen: ["IMP3_LJMC", "IP6_LJMC", "ENS6_LJMC", "EA3_LJMC", "ING3_LJMC"] },
+      { id: "ENS7_LJMC", n: "Ensamble 7 - Tecnológico", c: 4, a: "Troncal de Formación Profesional", reqExamen: ["ENS6_LJMC", "IMP3_LJMC", "IP6_LJMC", "EA3_LJMC", "ING3_LJMC"] },
+      { id: "ORQ7_PERF_LJMC", n: "Orquesta (S7)", c: 5, a: "Troncal de Formación Profesional" },
+      { id: "OPT_LIC1_PERF", n: "Optativa Licenciatura 1", c: 4, a: "Optativa" },
+      { id: "PE7_PERF_LJMC", n: "Programas Especiales 7", c: 2, a: "Otro" },
+      { id: "ING7_PERF_LJMC", n: "Inglés 7", c: 4, a: "Idiomas" }
+    ]},
+    { sem: 8, materias: [
+      { id: "PFL_PERF_LJMC", n: "Proyecto Final de Licenciatura", c: 10, a: "Troncal Académica", reqExamen: ["PFCT_LJMC", "IP7_LJMC", "IMP4_LJMC", "TAISJ_LJMC", "ENS7_LJMC", "ORQ7_PERF_LJMC"] },
+      { id: "ENS8_LJMC", n: "Ensamble 8 (Post-Jazz)", c: 4, a: "Troncal de Formación Profesional", reqExamen: ["ENS6_LJMC", "IMP3_LJMC", "IP6_LJMC", "EA3_LJMC", "ING3_LJMC"] },
+      { id: "ORQ8_PERF_LJMC", n: "Orquesta (S8)", c: 5, a: "Troncal de Formación Profesional" },
+      { id: "GIC_PERF_LJMC", n: "Gestión de Industrias Creativas", c: 2, a: "Soporte", reqExamen: ["ENS6_LJMC", "IMP3_LJMC", "IP6_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "TEC_EC_LJMC", "REMFS2_LJMC", "EA3_LJMC"] },
+      { id: "OPT_LIC2_PERF", n: "Optativa Licenciatura 2", c: 4, a: "Optativa" },
+      { id: "PE8_PERF_LJMC", n: "Programas Especiales 8", c: 2, a: "Otro" },
+      { id: "ING8_PERF_LJMC", n: "Inglés 8", c: 4, a: "Idiomas" }
+    ]}
+  ],
+
+  "ljmc_2025_comp": [
+    ...ljmcTramoTecnologo,
+    { sem: 7, materias: [
+      { id: "SEC_LJMC", n: "Seminario de Escritura para Cuerdas", c: 5, a: "Troncal Académica", reqExamen: ["COMP2_LJMC", "ARRE2_LJMC", "EA3_LJMC", "IP4_LJMC", "ENS4_LJMC", "ING3_LJMC"] },
+      { id: "COMP3_LJMC", n: "Composición 3", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["COMP2_LJMC", "ARRE2_LJMC", "EA3_LJMC", "IP4_LJMC", "ENS4_LJMC", "ING3_LJMC"] },
+      { id: "ARRE3_LJMC", n: "Arreglos y Orquestación 3", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["COMP2_LJMC", "ARRE2_LJMC", "EA3_LJMC", "IP4_LJMC", "ENS4_LJMC", "ING3_LJMC"] },
+      { id: "ORQ7_COMP_LJMC", n: "Orquesta (S7)", c: 2, a: "Troncal de Formación Profesional" },
+      { id: "OPT_LIC1_COMP", n: "Optativa Licenciatura 1", c: 4, a: "Optativa" },
+      { id: "PE7_COMP_LJMC", n: "Programas Especiales 7", c: 2, a: "Otro" },
+      { id: "ING7_COMP_LJMC", n: "Inglés 7", c: 4, a: "Idiomas" }
+    ]},
+    { sem: 8, materias: [
+      { id: "PFL_COMP_LJMC", n: "Proyecto Final de Licenciatura", c: 10, a: "Troncal Académica", reqExamen: ["PFCT_LJMC", "SEC_LJMC", "COMP3_LJMC", "ARRE3_LJMC", "ORQ7_COMP_LJMC"] },
+      { id: "COMP4_LJMC", n: "Composición 4", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["COMP3_LJMC"] },
+      { id: "ARRE4_LJMC", n: "Arreglos y Orquestación 4", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["ARRE3_LJMC"] },
+      { id: "ORQ8_COMP_LJMC", n: "Orquesta (S8)", c: 5, a: "Troncal de Formación Profesional" },
+      { id: "GIC_COMP_LJMC", n: "Gestión de Industrias Creativas", c: 2, a: "Soporte", reqExamen: ["ENS6_LJMC", "IMP3_LJMC", "IP6_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "TEC_EC_LJMC", "REMFS2_LJMC", "EA3_LJMC"] },
+      { id: "OPT_LIC2_COMP", n: "Optativa Licenciatura 2", c: 4, a: "Optativa" },
+      { id: "PE8_COMP_LJMC", n: "Programas Especiales 8", c: 2, a: "Otro" },
+      { id: "ING8_COMP_LJMC", n: "Inglés 8", c: 4, a: "Idiomas" }
+    ]}
+  ],
+
+  "ljmc_2025_son": [
+    ...ljmcTramoTecnologo,
+    { sem: 7, materias: [
+      { id: "TAUD1_LJMC", n: "Tecnología del Audio 1", c: 3, a: "Troncal Académica", reqExamen: ["TEC_EC_LJMC", "IMP3_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "ENS6_LJMC", "ING3_LJMC"] },
+      { id: "GRAB1_LJMC", n: "Grabación 1", c: 4, a: "Troncal de Formación Profesional", reqExamen: ["TEC_EC_LJMC", "IMP3_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "ENS6_LJMC", "ING3_LJMC"] },
+      { id: "MEZC1_LJMC", n: "Mezcla 1", c: 5, a: "Troncal de Formación Profesional", reqExamen: ["TEC_EC_LJMC", "IMP3_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "ENS6_LJMC", "ING3_LJMC"] },
+      { id: "PMUS1_LJMC", n: "Producción Musical 1", c: 3, a: "Troncal de Formación Profesional", reqExamen: ["TEC_EC_LJMC", "IMP3_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "ENS6_LJMC", "ING3_LJMC"] },
+      { id: "SON_OP1_LJMC", n: "Taller de Prog. y Síntesis / Musicaliz. de la Imagen 1", c: 3, a: "Optativa", reqExamen: ["TEC_EC_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "ING3_LJMC"] },
+      { id: "OPT_LIC1_SON", n: "Optativa Licenciatura 1", c: 4, a: "Optativa" },
+      { id: "PE7_SON_LJMC", n: "Programas Especiales 7", c: 2, a: "Otro" },
+      { id: "ING7_SON_LJMC", n: "Inglés 7", c: 4, a: "Idiomas" }
+    ]},
+    { sem: 8, materias: [
+      { id: "TAUD2_LJMC", n: "Tecnología del Audio 2", c: 3, a: "Troncal Académica", reqExamen: ["TAUD1_LJMC"] },
+      { id: "PFL_SON_LJMC", n: "Proyecto Final de Licenciatura", c: 8, a: "Troncal Académica", reqExamen: ["PFCT_LJMC", "TAUD1_LJMC", "GRAB1_LJMC", "MEZC1_LJMC", "PMUS1_LJMC", "SON_OP1_LJMC"] },
+      { id: "GRAB2_LJMC", n: "Grabación 2", c: 4, a: "Troncal de Formación Profesional", reqExamen: ["GRAB1_LJMC"] },
+      { id: "MEZC2_LJMC", n: "Mezcla 2", c: 3, a: "Troncal de Formación Profesional", reqExamen: ["MEZC1_LJMC"] },
+      { id: "PMUS2_LJMC", n: "Producción Musical 2", c: 3, a: "Troncal de Formación Profesional", reqExamen: ["PMUS1_LJMC"] },
+      { id: "SON_OP2_LJMC", n: "Taller de Prod. en Vivo / Musicaliz. de la Imagen 2", c: 3, a: "Optativa", reqExamen: ["SON_OP1_LJMC"] },
+      { id: "GIC_SON_LJMC", n: "Gestión de Industrias Creativas", c: 2, a: "Soporte", reqExamen: ["ENS6_LJMC", "IMP3_LJMC", "IP6_LJMC", "COMP2_LJMC", "ARRE2_LJMC", "TEC_EC_LJMC", "REMFS2_LJMC", "EA3_LJMC"] },
+      { id: "OPT_LIC2_SON", n: "Optativa Licenciatura 2", c: 4, a: "Optativa" },
+      { id: "PE8_SON_LJMC", n: "Programas Especiales 8", c: 2, a: "Otro" },
+      { id: "ING8_SON_LJMC", n: "Inglés 8", c: 4, a: "Idiomas" }
+    ]}
+  ],
+
+  // Ingeniería en Logística (UTEC — 10 semestres, 434 créditos totales oficiales; créditos individuales y previas de referencia)
+  "ilog": [
+    { sem: 1, materias: [
+      { id: "HOP1_ILOG", n: "Herramientas Operativas I", c: 6, a: "Ciencias Básicas" },
+      { id: "CIE1_ILOG", n: "Ciencias I", c: 6, a: "Ciencias Básicas" },
+      { id: "LEMP_ILOG", n: "Logística Empresarial", c: 5, a: "Troncal Profesional" },
+      { id: "LMUL1_ILOG", n: "Logística Multimodal I", c: 5, a: "Troncal Profesional" },
+      { id: "HLN_ILOG", n: "Hábitos Laborales y Negociación", c: 4, a: "General" },
+      { id: "INF1_ILOG", n: "Informática I", c: 5, a: "Informática" },
+      { id: "PROY1_ILOG", n: "Proyecto P1", c: 7, a: "Integración" },
+      { id: "PE1_ILOG", n: "Programas Especiales 1", c: 2, a: "Otro" },
+      { id: "ING1_ILOG", n: "Inglés 1", c: 4, a: "Idiomas" }
+    ]},
+    { sem: 2, materias: [
+      { id: "HOP2_ILOG", n: "Herramientas Operativas II", c: 6, a: "Ciencias Básicas", reqCurso: ["HOP1_ILOG"] },
+      { id: "FIS1_ILOG", n: "Física Aplicada", c: 5, a: "Ciencias Básicas", reqCurso: ["CIE1_ILOG"] },
+      { id: "QIND_ILOG", n: "Química Industrial", c: 4, a: "Ciencias Básicas", reqCurso: ["CIE1_ILOG"] },
+      { id: "LENT_ILOG", n: "Logística de Entrada", c: 5, a: "Troncal Profesional", reqCurso: ["LEMP_ILOG"] },
+      { id: "LMUL2_ILOG", n: "Logística Multimodal II", c: 5, a: "Troncal Profesional", reqCurso: ["LMUL1_ILOG"] },
+      { id: "GPRO_ILOG", n: "Gestión de Procesos", c: 4, a: "Soporte", reqCurso: ["LEMP_ILOG"] },
+      { id: "INF2_ILOG", n: "Informática II", c: 4, a: "Informática", reqCurso: ["INF1_ILOG"] },
+      { id: "PROY2_ILOG", n: "Proyecto P2", c: 6, a: "Integración", reqExamen: ["PROY1_ILOG"] },
+      { id: "PE2_ILOG", n: "Programas Especiales 2", c: 2, a: "Otro", reqExamen: ["PE1_ILOG"] },
+      { id: "ING2_ILOG", n: "Inglés 2", c: 4, a: "Idiomas", reqExamen: ["ING1_ILOG"] }
+    ]},
+    { sem: 3, materias: [
+      { id: "MAT1_ILOG", n: "Matemática I", c: 6, a: "Ciencias Básicas", reqCurso: ["HOP2_ILOG"] },
+      { id: "ESTD_ILOG", n: "Estadística Descriptiva", c: 5, a: "Ciencias Básicas", reqCurso: ["HOP2_ILOG"] },
+      { id: "ABAS_ILOG", n: "Abastecimiento", c: 5, a: "Troncal Profesional", reqCurso: ["LENT_ILOG"] },
+      { id: "COMEX1_ILOG", n: "COMEX y Transporte de Entrada", c: 5, a: "Troncal Profesional", reqCurso: ["LMUL2_ILOG"] },
+      { id: "TIMM_ILOG", n: "Transporte Interno y Movimiento de Mercaderías", c: 5, a: "Troncal Profesional", reqCurso: ["LENT_ILOG"] },
+      { id: "AEMP_ILOG", n: "Administración de Empresas", c: 5, a: "Soporte", reqCurso: ["GPRO_ILOG"] },
+      { id: "PROY3_ILOG", n: "Proyecto P3", c: 7, a: "Integración", reqExamen: ["PROY2_ILOG"] },
+      { id: "PE3_ILOG", n: "Programas Especiales 3", c: 2, a: "Otro", reqExamen: ["PE2_ILOG"] },
+      { id: "ING3_ILOG", n: "Inglés 3", c: 4, a: "Idiomas", reqExamen: ["ING2_ILOG"] }
+    ]},
+    { sem: 4, materias: [
+      { id: "MAT2_ILOG", n: "Matemática II", c: 6, a: "Ciencias Básicas", reqCurso: ["MAT1_ILOG"] },
+      { id: "FIS2_ILOG", n: "Física II", c: 5, a: "Ciencias Básicas", reqCurso: ["FIS1_ILOG"] },
+      { id: "AUTO_ILOG", n: "Automatización en la Industria Logística", c: 4, a: "Electrónica", reqCurso: ["INF2_ILOG", "FIS1_ILOG"] },
+      { id: "GSTK_ILOG", n: "Gestión de Stocks", c: 4, a: "Troncal Profesional", reqCurso: ["ABAS_ILOG", "ESTD_ILOG"] },
+      { id: "SALM1_ILOG", n: "Sistemas de Almacenamiento I", c: 4, a: "Troncal Profesional", reqCurso: ["TIMM_ILOG"] },
+      { id: "LESP_ILOG", n: "Logística Especializada y Sectorial", c: 4, a: "Troncal Profesional", reqCurso: ["COMEX1_ILOG"] },
+      { id: "OUTS_ILOG", n: "Outsourcing Logístico", c: 3, a: "Soporte", reqCurso: ["AEMP_ILOG"] },
+      { id: "DTEC_ILOG", n: "Dibujo Técnico", c: 3, a: "Mecánica", reqCurso: ["INF1_ILOG"] },
+      { id: "PROY4_ILOG", n: "Proyecto P4", c: 6, a: "Integración", reqExamen: ["PROY3_ILOG"] },
+      { id: "PE4_ILOG", n: "Programas Especiales 4", c: 2, a: "Otro", reqExamen: ["PE3_ILOG"] },
+      { id: "ING4_ILOG", n: "Inglés 4", c: 4, a: "Idiomas", reqExamen: ["ING3_ILOG"] }
+    ]},
+    { sem: 5, materias: [
+      { id: "MAT3_ILOG", n: "Matemática III", c: 6, a: "Ciencias Básicas", reqCurso: ["MAT2_ILOG"] },
+      { id: "MDLG_ILOG", n: "Metodología de Diagnóstico Logístico", c: 5, a: "Soporte", reqCurso: ["GSTK_ILOG", "OUTS_ILOG"] },
+      { id: "LSAL_ILOG", n: "Logística de Salida", c: 5, a: "Troncal Profesional", reqCurso: ["GSTK_ILOG"] },
+      { id: "SALM2_ILOG", n: "Sistemas de Almacenamiento II", c: 5, a: "Troncal Profesional", reqCurso: ["SALM1_ILOG"] },
+      { id: "LISM_ILOG", n: "Logismática", c: 5, a: "Informática", reqCurso: ["INF2_ILOG", "GSTK_ILOG"] },
+      { id: "SLSO_ILOG", n: "Seguridad Laboral y Salud Ocupacional", c: 4, a: "General", reqExamen: ["SEM_2"] },
+      { id: "PROY5_ILOG", n: "Proyecto P5", c: 8, a: "Integración", reqExamen: ["PROY4_ILOG"] },
+      { id: "PE5_ILOG", n: "Programas Especiales 5", c: 2, a: "Otro", reqExamen: ["PE4_ILOG"] },
+      { id: "ING5_ILOG", n: "Inglés 5", c: 4, a: "Idiomas", reqExamen: ["ING4_ILOG"] }
+    ]},
+    { sem: 6, materias: [
+      { id: "AROP_ILOG", n: "Análisis de Riesgos y Optimización", c: 5, a: "Ciencias Básicas", reqCurso: ["MAT3_ILOG"] },
+      { id: "ELEC_ILOG", n: "Electrónica", c: 4, a: "Electrónica", reqCurso: ["AUTO_ILOG"] },
+      { id: "GRPP_ILOG", n: "Gestión de Recepción y Preparación de Pedidos", c: 5, a: "Troncal Profesional", reqCurso: ["SALM2_ILOG"] },
+      { id: "COMEX2_ILOG", n: "COMEX y Transporte de Salida", c: 5, a: "Troncal Profesional", reqCurso: ["LSAL_ILOG", "COMEX1_ILOG"] },
+      { id: "LINA_ILOG", n: "Logística Inversa y Ambiental", c: 4, a: "Troncal Profesional", reqCurso: ["LSAL_ILOG"] },
+      { id: "LEGL_ILOG", n: "Legislación Logística", c: 4, a: "General", reqCurso: ["SLSO_ILOG"] },
+      { id: "PPRO_ILOG", n: "Presentación de Proyectos", c: 3, a: "Soporte", reqCurso: ["MDLG_ILOG"] },
+      { id: "PTI_ILOG", n: "Proyecto de Titulación Intermedia", c: 8, a: "Integración", reqExamen: ["PROY5_ILOG", "SEM_4"] },
+      { id: "PE6_ILOG", n: "Programas Especiales 6", c: 2, a: "Otro", reqExamen: ["PE5_ILOG"] },
+      { id: "ING6_ILOG", n: "Inglés 6", c: 4, a: "Idiomas", reqExamen: ["ING5_ILOG"] }
+    ]},
+    { sem: 7, materias: [
+      { id: "IROP_ILOG", n: "Investigación Operativa", c: 5, a: "Ciencias Básicas", reqCurso: ["AROP_ILOG"] },
+      { id: "TELE_ILOG", n: "Telemática", c: 4, a: "Telemática", reqCurso: ["LISM_ILOG", "ELEC_ILOG"] },
+      { id: "MECA_ILOG", n: "Mecatrónica", c: 5, a: "Mecatrónica", reqCurso: ["AUTO_ILOG", "ELEC_ILOG"] },
+      { id: "DCSU_ILOG", n: "Diseño de Cadenas de Suministros", c: 5, a: "Troncal Profesional", reqExamen: ["SEM_5"] },
+      { id: "LSRV_ILOG", n: "Logística en Empresas de Servicios", c: 4, a: "Troncal Profesional", reqCurso: ["GRPP_ILOG"] },
+      { id: "LIND_ILOG", n: "Logística Industrial", c: 4, a: "Troncal Profesional", reqCurso: ["LINA_ILOG"] },
+      { id: "ETCP_ILOG", n: "Ética y Conducta Profesional", c: 4, a: "General", reqCurso: ["LEGL_ILOG"] },
+      { id: "PROY7_ILOG", n: "Proyecto P7", c: 8, a: "Integración", reqExamen: ["PTI_ILOG"] },
+      { id: "PE7_ILOG", n: "Programas Especiales 7", c: 2, a: "Otro", reqExamen: ["PE6_ILOG"] },
+      { id: "ING7_ILOG", n: "Inglés 7", c: 4, a: "Idiomas", reqExamen: ["ING6_ILOG"] }
+    ]},
+    { sem: 8, materias: [
+      { id: "ECON_ILOG", n: "Economía (Micro y Macro)", c: 5, a: "Soporte", reqCurso: ["AEMP_ILOG"] },
+      { id: "ENER_ILOG", n: "Energías (Combustión, Green y Renovables)", c: 5, a: "Soporte", reqCurso: ["FIS2_ILOG"] },
+      { id: "ROBO_ILOG", n: "Robótica en la Industria Logística", c: 6, a: "Mecatrónica", reqCurso: ["MECA_ILOG"] },
+      { id: "GCSU_ILOG", n: "Gestión de la Cadena de Suministros", c: 6, a: "Troncal Profesional", reqCurso: ["DCSU_ILOG"] },
+      { id: "SIM_ILOG", n: "Simulación", c: 5, a: "Informática", reqCurso: ["IROP_ILOG", "LISM_ILOG"] },
+      { id: "OPT1_ILOG", n: "Optativa 1", c: 4, a: "Optativa" },
+      { id: "PROY8_ILOG", n: "Proyecto P8", c: 6, a: "Integración", reqExamen: ["PROY7_ILOG"] },
+      { id: "PE8_ILOG", n: "Programas Especiales 8", c: 2, a: "Otro", reqExamen: ["PE7_ILOG"] },
+      { id: "ING8_ILOG", n: "Inglés 8", c: 4, a: "Idiomas", reqExamen: ["ING7_ILOG"] }
+    ]},
+    { sem: 9, materias: [
+      { id: "DDCL_ILOG", n: "Diseño de Centros y Terminales Logísticas", c: 7, a: "Troncal Profesional", reqCurso: ["DCSU_ILOG", "DTEC_ILOG"] },
+      { id: "MINT_ILOG", n: "Mantenimiento de Infraestructura Logística", c: 5, a: "Soporte", reqCurso: ["LIND_ILOG"] },
+      { id: "EINF_ILOG", n: "Estadística Inferencial", c: 6, a: "Ciencias Básicas", reqCurso: ["ESTD_ILOG", "MAT3_ILOG"] },
+      { id: "OPT2_ILOG", n: "Optativa 2", c: 5, a: "Optativa" },
+      { id: "ANTE_ILOG", n: "Anteproyecto Final de Ingeniería", c: 11, a: "Integración", reqExamen: ["PROY8_ILOG", "SEM_6"] },
+      { id: "PE9_ILOG", n: "Programas Especiales 9", c: 2, a: "Otro", reqExamen: ["PE8_ILOG"] },
+      { id: "ING9_ILOG", n: "Inglés 9", c: 4, a: "Idiomas", reqExamen: ["ING8_ILOG"] }
+    ]},
+    { sem: 10, materias: [
+      { id: "ILMI_ILOG", n: "Integración de la Logística Multimodal e Industrial", c: 7, a: "Troncal Profesional", reqCurso: ["GCSU_ILOG", "DDCL_ILOG"] },
+      { id: "OPT3_ILOG", n: "Optativa 3", c: 5, a: "Optativa" },
+      { id: "OPT4_ILOG", n: "Optativa 4", c: 5, a: "Optativa" },
+      { id: "PFC_ILOG", n: "Proyecto Final de Carrera", c: 17, a: "Integración", reqExamen: ["ANTE_ILOG", "SEM_8"] },
+      { id: "PE10_ILOG", n: "Programas Especiales 10", c: 2, a: "Otro", reqExamen: ["PE9_ILOG"] },
+      { id: "ING10_ILOG", n: "Inglés 10", c: 4, a: "Idiomas", reqExamen: ["ING9_ILOG"] }
+    ]}
+  ],
+
+  // Licenciatura en Análisis Alimentario (UTEC Plan 2022 — 8 sem., 362 cr. totales, S1=43 cr., S1-S4=208 cr. Técnico/a en Procesos y Análisis Químico; créditos individuales y previas de referencia)
+  "laal_2022": [
+    { sem: 1, materias: [
+      { id: "SOL_LAAL", n: "Seguridad y Operaciones en el Laboratorio", c: 5, a: "General" },
+      { id: "CALC1_LAAL", n: "Cálculo I", c: 9, a: "Ciencias Básicas" },
+      { id: "QGI_LAAL", n: "Química General e Inorgánica", c: 10, a: "Ciencias Básicas" },
+      { id: "FIS1_LAAL", n: "Física I", c: 8, a: "Ciencias Básicas" },
+      { id: "ICB_LAAL", n: "Introducción a las Ciencias Biológicas", c: 7, a: "Ciencias Básicas" },
+      { id: "ING1_LAAL", n: "Inglés I", c: 4, a: "Idiomas" }
+    ]},
+    { sem: 2, materias: [
+      { id: "QA1_LAAL", n: "Química Analítica I", c: 10, a: "Troncal Académica", reqCurso: ["QGI_LAAL", "SOL_LAAL"] },
+      { id: "QO1_LAAL", n: "Química Orgánica I", c: 10, a: "Troncal Académica", reqCurso: ["QGI_LAAL"] },
+      { id: "CALC2_LAAL", n: "Cálculo II", c: 9, a: "Ciencias Básicas", reqCurso: ["CALC1_LAAL"] },
+      { id: "FIS2_LAAL", n: "Física II", c: 8, a: "Ciencias Básicas", reqCurso: ["FIS1_LAAL", "CALC1_LAAL"] },
+      { id: "EST_LAAL", n: "Estadística Aplicada", c: 8, a: "Soporte", reqCurso: ["CALC1_LAAL"] },
+      { id: "PE1_LAAL", n: "Programas Especiales I", c: 4, a: "Otro" },
+      { id: "ING2_LAAL", n: "Inglés II", c: 4, a: "Idiomas", reqExamen: ["ING1_LAAL"] }
+    ]},
+    { sem: 3, materias: [
+      { id: "QA2_LAAL", n: "Química Analítica II", c: 10, a: "Troncal Académica", reqCurso: ["QA1_LAAL"] },
+      { id: "FQG_LAAL", n: "Fisicoquímica General", c: 9, a: "Troncal Académica", reqCurso: ["QGI_LAAL", "CALC2_LAAL", "FIS2_LAAL"] },
+      { id: "QO2_LAAL", n: "Química Orgánica II", c: 10, a: "Troncal Académica", reqCurso: ["QO1_LAAL"] },
+      { id: "MIC1_LAAL", n: "Microbiología I", c: 9, a: "Troncal Académica", reqCurso: ["ICB_LAAL"] },
+      { id: "PIN1_LAAL", n: "Procesos Industriales I", c: 8, a: "Troncal Profesional", reqCurso: ["FIS1_LAAL", "QGI_LAAL"] },
+      { id: "SILL_LAAL", n: "Seguridad Industrial y Legislación Laboral", c: 6, a: "General", reqCurso: ["SOL_LAAL"] },
+      { id: "ING3_LAAL", n: "Inglés III", c: 4, a: "Idiomas", reqExamen: ["ING2_LAAL"] }
+    ]},
+    { sem: 4, materias: [
+      { id: "FQI_LAAL", n: "Fisicoquímica Industrial", c: 8, a: "Troncal Académica", reqCurso: ["FQG_LAAL"] },
+      { id: "CCLP_LAAL", n: "Control de Calidad de Laboratorio y Procesos", c: 8, a: "Troncal Profesional", reqCurso: ["QA1_LAAL", "EST_LAAL"] },
+      { id: "MIC2_LAAL", n: "Microbiología II", c: 8, a: "Troncal Académica", reqCurso: ["MIC1_LAAL"] },
+      { id: "PIN2_LAAL", n: "Procesos Industriales II", c: 8, a: "Troncal Profesional", reqCurso: ["PIN1_LAAL"] },
+      { id: "CLEM_LAAL", n: "Clínica Empresarial", c: 16, a: "Competencias", reqExamen: ["SEM_2"], reqCurso: ["QA2_LAAL", "MIC1_LAAL"] },
+      { id: "PE2_LAAL", n: "Programas Especiales II", c: 4, a: "Otro", reqExamen: ["PE1_LAAL"] },
+      { id: "ING4_LAAL", n: "Inglés IV", c: 4, a: "Idiomas", reqExamen: ["ING3_LAAL"] }
+    ]},
+    { sem: 5, materias: [
+      { id: "AQA_LAAL", n: "Análisis Químico de los Alimentos", c: 8, a: "Troncal Profesional", reqCurso: ["QA2_LAAL", "QO2_LAAL"] },
+      { id: "PFA_LAAL", n: "Propiedades Físicas de los Alimentos", c: 6, a: "Troncal Académica", reqCurso: ["FQI_LAAL"] },
+      { id: "AIN_LAAL", n: "Análisis Instrumental", c: 8, a: "Troncal Profesional", reqCurso: ["QA2_LAAL", "FQG_LAAL"] },
+      { id: "BIOEST_LAAL", n: "Bioestadística", c: 6, a: "Soporte", reqCurso: ["EST_LAAL"] },
+      { id: "NUT1_LAAL", n: "Nutrición I", c: 6, a: "Soporte", reqCurso: ["QO2_LAAL"] },
+      { id: "IA1_LAAL", n: "Investigación Aplicada I", c: 7, a: "Competencias", reqCurso: ["CLEM_LAAL", "EST_LAAL"] }
+    ]},
+    { sem: 6, materias: [
+      { id: "AMA_LAAL", n: "Análisis Microbiológico de los Alimentos", c: 8, a: "Troncal Profesional", reqCurso: ["MIC2_LAAL"] },
+      { id: "TCO1_LAAL", n: "Tecnologías de la Conservación I", c: 7, a: "Troncal Profesional", reqCurso: ["PFA_LAAL", "MIC2_LAAL"] },
+      { id: "OPU1_LAAL", n: "Operaciones Unitarias I", c: 7, a: "Troncal Profesional", reqCurso: ["PIN2_LAAL", "FQI_LAAL"] },
+      { id: "NUT2_LAAL", n: "Nutrición II", c: 5, a: "Soporte", reqCurso: ["NUT1_LAAL"] },
+      { id: "BTA_LAAL", n: "Biotecnología en los Alimentos", c: 6, a: "Troncal Académica", reqCurso: ["MIC2_LAAL", "QO2_LAAL"] },
+      { id: "IA2_LAAL", n: "Investigación Aplicada II", c: 7, a: "Competencias", reqExamen: ["IA1_LAAL"] }
+    ]},
+    { sem: 7, materias: [
+      { id: "TCO2_LAAL", n: "Tecnologías de la Conservación II", c: 7, a: "Troncal Profesional", reqCurso: ["TCO1_LAAL"] },
+      { id: "OPU2_LAAL", n: "Operaciones Unitarias II", c: 7, a: "Troncal Profesional", reqCurso: ["OPU1_LAAL"] },
+      { id: "EVS_LAAL", n: "Evaluación Sensorial", c: 6, a: "Troncal Profesional", reqCurso: ["BIOEST_LAAL", "AQA_LAAL"] },
+      { id: "LANC_LAAL", n: "Legislación Alimentaria y Normativas Certificables", c: 5, a: "General", reqCurso: ["CCLP_LAAL"] },
+      { id: "IA3_LAAL", n: "Investigación Aplicada III", c: 7, a: "Competencias", reqExamen: ["IA2_LAAL"] },
+      { id: "OPT1_LAAL", n: "Optativa 1", c: 5, a: "Optativa" }
+    ]},
+    { sem: 8, materias: [
+      { id: "TIA_LAAL", n: "Toxicología e Inocuidad Alimentaria", c: 6, a: "Troncal Profesional", reqCurso: ["AQA_LAAL", "AMA_LAAL"] },
+      { id: "BPM_LAAL", n: "Inocuidad, BPM y HACCP", c: 6, a: "Troncal Profesional", reqCurso: ["LANC_LAAL", "AMA_LAAL"] },
+      { id: "IMP_LAAL", n: "Impacto Ambiental de la Industria / Aguas Residuales", c: 5, a: "Soporte", reqCurso: ["OPU2_LAAL"] },
+      { id: "IA4_LAAL", n: "Investigación Aplicada IV (Proyecto Final)", c: 14, a: "Competencias", reqExamen: ["IA3_LAAL", "SEM_6"] },
+      { id: "OPT2_LAAL", n: "Optativa 2", c: 5, a: "Optativa" }
+    ]}
+  ],
+
   // === Planes de estudios pendientes (solo referencia de nombre, completar por semestre al incorporar) ===
-  // "ilog_XXXX": [], // Ingeniería en Logística (Departamento de Mecatrónica, Logística y Biomédica)
   // "ica_XXXX": [], // Ingeniería en Control y Automática (Departamento de Mecatrónica, Logística y Biomédica)
   // "tmec_XXXX": [], // Tecnólogo en Mecatrónica Industrial (Departamento de Mecatrónica, Logística y Biomédica)
   // "tindm_XXXX": [], // Tecnólogo Industrial Mecánico (Departamento de Mecatrónica, Logística y Biomédica)
   // "idia_XXXX": [], // Licenciatura en Ingeniería de Datos e Inteligencia Artificial (Departamento de Tecnologías de la Información)
   // "tinf_XXXX": [], // Tecnólogo en Informática (Departamento de Tecnologías de la Información)
   // "tads_XXXX": [], // Tecnólogo en Análisis y Desarrollo de Sistemas (Departamento de Tecnologías de la Información)
-  // "laal_XXXX": [], // Licenciatura en Análisis Alimentario (Departamento de Alimentos)
   // "lctl_XXXX": [], // Licenciatura en Ciencia y Tecnología de Lácteos (Departamento de Alimentos)
   // "tquim_XXXX": [], // Tecnólogo Químico (Departamento de Alimentos)
   // "tmspl_XXXX": [], // Tecnólogo en Manejo de Sistemas de Producción Lechera (Departamento de Alimentos)
@@ -781,7 +1171,6 @@ export const basesDeDatos: Record<string, Semestre[]> = {
   // "ier_XXXX": [], // Ingeniería en Energías Renovables (Departamento de Sostenibilidad Ambiental)
   // "tca_XXXX": [], // Tecnólogo en Control Ambiental (Departamento de Sostenibilidad Ambiental)
   // "tgeo_XXXX": [], // Tecnicatura en Geoprocesamiento (Departamento de Sostenibilidad Ambiental)
-  // "ljmc_XXXX": [], // Licenciatura en Jazz y Música Creativa (Departamento de Innovación y Emprendimientos)
 };
 
 export const configuracionSCP: Record<string, SCPConfig> = {
