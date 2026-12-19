@@ -72,9 +72,9 @@ export default function HeaderBar({
 
   const logoCandidates = useMemo(
     () => [
-      `${baseUrl}assets/aistudio/Logo-UTEC_RGB_17daf5c6.png`,
-      './assets/aistudio/Logo-UTEC_RGB_17daf5c6.png',
-      '/assets/aistudio/Logo-UTEC_RGB_17daf5c6.png',
+      `${baseUrl}assets/Logo-UTEC_RGB_17daf5c6.png`,
+      './assets/Logo-UTEC_RGB_17daf5c6.png',
+      '/assets/Logo-UTEC_RGB_17daf5c6.png',
     ],
     [baseUrl]
   );
