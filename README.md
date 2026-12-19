@@ -82,7 +82,7 @@ Malla-Interactiva/
 ├── .github/workflows/deploy.yml       # Build y despliegue automático en GitHub Pages
 ├── public/
 │   ├── .nojekyll
-│   ├── assets/aistudio/               # Logo UTEC, trama mosaico SVG y PDFs de referencia
+│   ├── assets/               # Logo UTEC, trama mosaico SVG y PDFs de referencia
 │   └── fonts/                         # Tipografías institucionales UTECtxt
 ├── src/
 │   ├── components/                    # Componentes modulares de UI y modales
