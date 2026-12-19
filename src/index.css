@@ -50,7 +50,6 @@
   --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.16);
 
   --font-sans: 'UTECtxt', 'Poppins', system-ui, -apple-system, sans-serif;
-  --font-brand: 'UTECBrand', 'UTECtxt', sans-serif;
 }
 
 html,
@@ -69,10 +68,6 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.font-brand {
-  font-family: var(--font-brand);
 }
 
 select option {
@@ -291,6 +286,10 @@ main {
 [data-area="Competencias"],
 [data-area="Troncal Profesional"] {
   --area-color: #86BB4C; /* Verde Sostenibilidad UTEC */
+}
+
+[data-area="Troncal de Formación Profesional"] {
+  --area-color: #9333EA; /* Violeta/Magenta Formación Profesional LJMC */
 }
 
 [data-area="Telemática"] {
